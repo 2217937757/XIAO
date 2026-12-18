@@ -119,65 +119,18 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;paddi
     </div>
   </section>
 
-  <section>
+    <section>
     <h2>项目经历</h2>
     <div class="job">
       <div class="row">
-        <div><span class="org">心理健康平台 · 多院部署与迁移交付</span> <span class="role">6 家医院 / 部署负责人</span></div>
+        <div><span class="org">心理健康平台</span> <span class="role">6 家医院部署与交付 / 部署负责人</span></div>
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>负责张家界、衡山、益阳、资阳脑科等 <b>6 家医院</b>的部署交付，完成三院现场部署与上线支持，覆盖信息科与临床科室对接。</li>
-        <li>益阳院区服务器整库迁移：完成 <b>64 张表</b>整库迁移、Redis 口令对齐与 systemd 全链路自启配置，实现迁移后服务自动拉起、免人工值守。</li>
-        <li>衡山院区完成体检系统对接，并制定内网离线部署方案，保障无外网环境下系统稳定运行。</li>
-        <li>沉淀「建库脚本 + 一键安装 + 部署说明」标准件，把一次性交付转为可复制工具包，支撑多院快速落地。</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">心理健康平台 · 安全整改与渗透测试加固</span> <span class="role">张家界院区 / 安全整改主导</span></div>
-        <div class="date">并行推进</div>
-      </div>
-      <ul>
-        <li>主导张家界院区渗透测试整改，逐条定位 <b>11 项</b>漏洞根因：接口误打 @SaIgnore、缺失 @SaCheckPermission、硬编码口令、微信 AppSecret 回显等，分类处置并形成验收对照表。</li>
-        <li>将 JWT 弱密钥问题定位到具体接口与配置，完成密钥轮换与鉴权策略收口，消除越权风险。</li>
-        <li>把「任意手机号注册」改造为「手机号 + 准入码」双因子准入，堵住非授权注册入口。</li>
-        <li>落地按 IP 防爆破限流（<b>10 分钟 10 次</b>）与管理接口 Basic Auth 门禁，匿名请求统一返回 401，交付院方逐项验收确认。</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">心理健康平台 · 报告输出攻坚与现场处置</span> <span class="role">张家界 / 益阳 / 现场问题闭环</span></div>
-        <div class="date">11-16 / 11-18</div>
-      </div>
-      <ul>
-        <li>11-18 张家界四类报告问题攻坚：个人报告结果分析排版、团测总体报告美化、量表等级名全库体检修复、打印空白页兼容；每类独立定位根因，配套正式发布包与 PDF 逐项验证。</li>
-        <li>累计交付 <b>7 个</b> dist 发布包与 <b>20+ 份</b>校准 PDF，确保报告输出格式与分页稳定一致。</li>
-        <li>11-16 益阳现场处置：输出报告生成慢提速包（只读诊断脚本 + 建索引 + 因子表索引 SQL + 操作说明）与结果解释缺失排查包（配置导出 / 手工 / 修复 / 补齐 SQL + 排查脚本 + 导入报错修复步骤），院方可直接执行。</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">心理健康平台 · MHT 官方标准分改造</span> <span class="role">常模落地 / 升级包交付</span></div>
-        <div class="date">11-26</div>
-      </div>
-      <ul>
-        <li>按官方常模实现 <b>8 个分量表 + 总分 + 四档结论</b>，补齐官方第 51 题，题库由 <b>99 题扩充至 100 题</b>。</li>
-        <li>以 <b>6 份典型答卷</b>回归验证，四档结论与维度预警判定全部正确，保障评分口径权威。</li>
-        <li>交付 v1~v6 升级包，逐项解决幂等导入、Redis NOAUTH、cp -i 别名等现场问题；修复「查看答卷看不到分数」「选项显示 null」缺陷。</li>
-        <li>编写《MHT 报告权威性与规则来源说明》交付医生，明确规则依据，降低临床质疑。</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">心理健康平台 · 张家界系统问题闭环</span> <span class="role">数据修复 / 性能与账号整改</span></div>
-        <div class="date">11-27 — 12-04</div>
-      </div>
-      <ul>
-        <li>因子报告报错：补 <b>5 列</b>字段 + 回填 <b>2,630 行</b>历史数据 + 触发器，恢复报告生成能力。</li>
-        <li>按 6 年级拆分 <b>3,837 人</b>部门（677 / 664 / 635 / 650 / 606 / 605），完成组织架构对齐。</li>
-        <li><b>3 个账号</b>改为身份证登录，满足院方账号合规要求；修复 system/user 分页缺陷并上线。</li>
-        <li>将 group/list <b>11.6 秒</b>慢查询改造为 Java 侧处理后提交上线，显著缩短接口响应。</li>
+        <li>负责张家界、衡山、益阳、资阳脑科等 <b>6 家医院</b>的部署交付与现场支持，对接信息科与临床科室。</li>
+        <li>完成服务器整库迁移（<b>64 张表</b>）与内网离线部署方案，沉淀「建库脚本 + 一键安装 + 部署说明」标准件，把一次性交付转为可复制工具包，支撑多院快速落地。</li>
+        <li>主导安全整改：渗透测试 <b>11 项</b>漏洞逐条定位并分类处置，改造注册准入机制、落地防爆破限流与接口门禁，通过院方验收确认。</li>
+        <li>推进报告输出与评分规则改造：解决四类报告输出问题并交付 <b>7 个</b>正式发布包；按官方常模落地 MHT 标准分，扩充题库至 <b>100 题</b>，以 <b>6 份</b>典型答卷验证评分口径。</li>
       </ul>
     </div>
     <div class="job">
@@ -186,10 +139,8 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>负责洞口、邵东、零陵等机构字典语义映射，完成 <b>477 项</b>机构字典→人卫知识库语义映射，导出知识库清单 <b>107,985 条</b>，检查 <b>1,168+</b> 项、检验 <b>520</b> 项。</li>
-        <li>邵东增量导入：处理 <b>49 个新增 ID</b>与 <b>23 条弱匹配</b>，修正知识 ID 错误，保障映射准确率。</li>
-        <li>11 月连续交付：洞口中医导入 <b>740 条</b>引用清单、邵东中医检查检验医嘱注意事项全量导出、零陵中医含 HIS 数据对齐自动映射；11/20 洞口补录 <b>798 条待补 + 800 条未录入</b>，落地补录脚本。</li>
-        <li>构建「精确 → 词面 → bge-m3 向量召回 → qwen3 终审」四级漏斗映射管线，以机器召回 + 模型终审支撑大批量映射的准确率与可追溯性。</li>
+        <li>负责洞口、邵东、零陵等机构字典语义映射，完成 <b>477 项</b>机构字典与人卫知识库的语义映射，导出知识库清单 <b>107,985 条</b>。</li>
+        <li>以机器召回结合模型终审的方式支撑大批量映射，覆盖四级 <b>10 家</b>、五级 <b>1 家</b>医院，保障映射准确率与可追溯性。</li>
       </ul>
     </div>
     <div class="job">
@@ -198,11 +149,9 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>角色定位为测试验收与保障，功能代码由研发编写，本人不参与开发；负责测试验收、文档编写、数据整理、版本发布与运维保障。</li>
-        <li>测试：完成差异化定价、成册梯度计价、拒单查看、教师批量导入全流程测试；成册计价 <b>1,031 次</b>真实计价；待发布功能自动化测试 <b>1,127/1,127</b> 通过；219 环境接口 <b>147/147</b>、批量签收 <b>5/5</b>、月度排序 <b>4/4</b>、UI 点验 <b>9/9</b>、交互 <b>13/13</b>、真实账号回归 <b>8/8</b>。</li>
-        <li>数据：<b>6 校</b>教师导入 <b>803 成员 / 802 账号</b>；教师导入归属异常 <b>5,854 / 5,855 条</b>清零；清理测试与异常订单 <b>23 张</b>；完成重复班级合并（2,610 班级）。</li>
-        <li>运维：生产服务器巡检连续 <b>59 天</b>，发现内存 809Mi 临界并出具 8G→16G 升配建议；定位 203MB 上传慢根因（OSS 深圳→北京跨地域公网、单文件 PUT 6.5~9.7 分钟、前端 120s 超时）。</li>
-        <li>文档与小程序：交付 <b>4 份操作手册</b>及小程序用户手册，完成 <b>16 校</b>花名册解析预览；负责弘昌文印小程序测试与缺陷跟踪（新注册用户下单被拒、openid 未落库）。</li>
+        <li>功能代码由研发编写，本人不参与开发；负责测试验收、文档编写、数据整理、版本发布与运维保障。</li>
+        <li>完成全流程测试与回归验证，待发布功能自动化测试 <b>1,127/1,127</b> 通过，接口测试 <b>147/147</b> 通过；完成 <b>6 校</b>教师数据导入（<b>803 成员 / 802 账号</b>）及异常数据清理。</li>
+        <li>负责生产服务器巡检与性能问题定位，交付 <b>4 份操作手册</b>及小程序用户手册，支撑多校稳定运行。</li>
       </ul>
     </div>
     <div class="job">
@@ -211,10 +160,9 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>完成 HIS 四类跳转动作对接：报告卡上报、出院信息单、退回修改、工作量查询；落地六类严重精神障碍每日 <b>02:00</b> 全量 + 增量同步定时任务。</li>
-        <li>交付长沙县自包含更新包（幂等 SQL + 升级 SOP + 一键脚本 + 回滚方案），新增系统操作日志 AOP 与操作手册。</li>
-        <li>安全加固：接口门禁、脱离 SSO 的独立鉴权 + 安全校验、HIS 配置口令参数、漏洞修复方案。</li>
-        <li>当前口径：长沙县第三医院已部署、大体功能可用；HIS 侧提示不全面、新增需求暂无法反馈，<b>尚未正式使用</b>。</li>
+        <li>完成 HIS 对接与六类严重精神障碍每日定时同步，交付自包含更新包（含升级 SOP 与回滚方案）及操作手册。</li>
+        <li>落实接口门禁、独立鉴权与安全校验等安全加固措施。</li>
+        <li>当前状态：已部署、大体功能可用，<b>尚未正式使用</b>。</li>
       </ul>
     </div>
     <div class="job">
@@ -223,41 +171,38 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>完成 <b>8 类</b> MHT 结论码映射，编写批量写入脚本（限速 <b>0.3 秒/条</b>、断点续跑、逐条留痕），保障大批量数据可审计、可恢复。</li>
-        <li>完成张家界民族中学录入收尾与报表交付，输出六年级 × <b>8 因子</b>维度统计，支撑筛查结果解读。</li>
+        <li>完成 <b>8 类</b> MHT 结论码映射与大批量数据批量录入，保障数据可审计、可恢复。</li>
+        <li>完成张家界民族中学录入收尾与报表交付，输出六年级 × <b>8 因子</b>维度统计。</li>
       </ul>
     </div>
     <div class="job">
       <div class="row">
-        <div><span class="org">生产环境安全事件处置（Trasen-R1 / HIP 平台）</span> <span class="role">应急响应 / 整改加固</span></div>
-        <div class="date">11-04</div>
-      </div>
-      <ul>
-        <li>生产环境被攻破后主导整改加固，主编《Trasen-R1 安全整改清单 / 清理作业单 / 整改记录 / 情况说明（致信息科）/ 中间件资产台账》系列文档。</li>
-        <li>输出阻断 / 清理 / 加固 / 健康检查分步脚本，按步骤闭环处置并交付院方留存，形成可复用的安全事件处置模板。</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">服务器整库迁移</span> <span class="role">117.50.213.93 → 47.120.2.226</span></div>
-        <div class="date">10-26</div>
-      </div>
-      <ul>
-        <li>完成 <b>64 张表</b>整库迁移，对齐 Redis 密码、firewalld 放行 <b>9993</b> 端口、配置 systemd 全链路自启，实现迁移后服务自动恢复。</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">运维与工具专项</span> <span class="role">团测 / PDF / 微康 / SSL / Weaviate / kgbase</span></div>
+        <div><span class="org">生产环境安全事件处置</span> <span class="role">应急响应 / 整改加固</span></div>
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>团测：开发 Python 团测成员管理工具（含 GUI 与手册），提升团测成员维护效率。</li>
-        <li>PDF：完成 PDF 生成服务内网离线部署，排查 192.168.10.199:9003 服务异常并交付离线脚本。</li>
-        <li>微康：完成微康体检系统对接（视图 V_OEM_REPORT_TJ、weikang_ro 只读账号、三版对接说明）。</li>
-        <li>SSL：完成 <b>8 域名 / 7 服务器</b>证书批量续期（用户部署 5、阿里云 1、同事 2）；定位 hunanhongchang.com nginx reload 故障根因为 default.conf 引用已删除的 221793.xyz 证书。</li>
-        <li>Weaviate：完成 migrate_kb 脚本 + schema、KB 迁移完成证明与调用指南、verify_kb.py、kb_readonly_proxy。</li>
-        <li>kgbase / 人卫 Inside 知识库：完成 JDK / Tomcat / ES / IK / MySQL / Redis 组件离线部署，处理节点恢复、知识包缺失等现场问题并沉淀排障清单；修复 172.0.0.1 → 127.0.0.1 使 /kgbases 返回真实 JSON，交付 install.sh 交互式安装与 <b>39M</b> 部署包。</li>
+        <li>生产环境安全事件后主导整改加固，主编安全整改清单、清理作业单、整改记录及情况说明等系列文档。</li>
+        <li>按阻断、清理、加固、健康检查分步闭环处置，形成可复用的安全事件处置模板。</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="row">
+        <div><span class="org">服务器整库迁移</span> <span class="role">迁移实施 / 服务自启</span></div>
+        <div class="date">并行推进</div>
+      </div>
+      <ul>
+        <li>完成 <b>64 张表</b>整库迁移与服务自启配置，实现迁移后服务自动恢复、免人工值守。</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="row">
+        <div><span class="org">运维与工具专项</span> <span class="role">SSL / 知识库 / 内部工具</span></div>
+        <div class="date">并行推进</div>
+      </div>
+      <ul>
+        <li>完成 <b>8 域名 / 7 服务器</b> SSL 证书批量续期，保障对外服务连续可用。</li>
+        <li>完成知识库组件离线部署与迁移（含 Weaviate / kgbase），交付安装脚本与部署包，支撑无外网环境运行。</li>
+        <li>完成团测成员管理工具、PDF 生成服务内网离线部署及微康体检系统对接等专项。</li>
       </ul>
     </div>
   </section>
