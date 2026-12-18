@@ -193,13 +193,12 @@ footer .logo{justify-content:center;margin-bottom:10px;color:var(--ink)}
 <section id="works" class="wrap">
   <div class="sec-head">
     <div><div class="sec-kicker">Selected Works</div><h2>精选作品</h2></div>
-    <div class="sec-desc">19 个项目已全部重写为现代版本，点击卡片即可打开；每个项目内都可一键回到旧版。</div>
+    <div class="sec-desc">这里精选了 7 个稳定可用的项目，均已重写为现代版本；每个项目内都可一键回到旧版。</div>
   </div>
   <div class="filters">
     <div class="chip on" data-f="all">全部</div>
     <div class="chip" data-f="shop">电商 · 支付</div>
     <div class="chip" data-f="game">交互 · 游戏</div>
-    <div class="chip" data-f="canvas">Canvas · 动画</div>
     <div class="chip" data-f="nav">目录 · 其他</div>
   </div>
   <div class="grid" id="grid">
@@ -209,8 +208,6 @@ footer .logo{justify-content:center;margin-bottom:10px;color:var(--ink)}
     <a class="card" data-c="game" href="123123/剪刀石头布/index.html"><div class="thumb t2"><span class="badge">游戏</span><span class="big">✊</span></div><div class="cbody"><div class="ctitle">剪刀石头布 <span class="go">↗</span></div><p class="cdesc">经典猜拳：出招动画、胜负平计分、连胜统计与一键重置。</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">游戏</span></div></div></a>
     <a class="card" data-c="game" href="123123/无限弹窗/index.html"><div class="thumb t6"><span class="badge">实验</span><span class="big">💥</span></div><div class="cbody"><div class="ctitle">无限弹窗 <span class="go">↗</span></div><p class="cdesc">当年最烦人的 alert 循环，变成可控、可停止的弹幕风暴演示。</p><div class="tags"><span class="tag">DOM</span><span class="tag">动画</span></div></div></a>
     <a class="card" data-c="game" href="123123/选人/index.html"><div class="thumb t4"><span class="badge">工具</span><span class="big">🎲</span></div><div class="cbody"><div class="ctitle">随机选人 / 选题 <span class="go">↗</span></div><p class="cdesc">课堂点名与抽题助手，带滚动抽取动画，解题不靠运气。</p><div class="tags"><span class="tag">JS</span><span class="tag">随机</span></div></div></a>
-    <a class="card" data-c="canvas" href="123123/上课游戏动画设计/05.28上课/week15_作业/【研究】空战1941游戏/index.html"><div class="thumb t1"><span class="badge">Canvas</span><span class="big">✈️</span></div><div class="cbody"><div class="ctitle">空战 1941 <span class="go">↗</span></div><p class="cdesc">游戏动画设计课的 Canvas 研究作业，复刻经典空战射击。</p><div class="tags"><span class="tag">Canvas</span><span class="tag">游戏</span></div></div></a>
-    <a class="card" data-c="canvas" href="p2p/WebRTC_P2P.html"><div class="thumb t2"><span class="badge">Web API</span><span class="big">🔗</span></div><div class="cbody"><div class="ctitle">WebRTC P2P <span class="go">↗</span></div><p class="cdesc">点对点连接演示——当年对"两台浏览器直连"的好奇心。</p><div class="tags"><span class="tag">WebRTC</span><span class="tag">API</span></div></div></a>
     <a class="card" data-c="nav" href="123123/canvas/index.html"><div class="thumb t5"><span class="badge">目录</span><span class="big">🗂️</span></div><div class="cbody"><div class="ctitle">课程作业归档 <span class="go">↗</span></div><p class="cdesc">按周整理的 Canvas / HTML 作业目录，14 周的练习全都还在。</p><div class="tags"><span class="tag">档案</span><span class="tag">14 周</span></div></div></a>
   </div>
 </section>
@@ -224,7 +221,7 @@ footer .logo{justify-content:center;margin-bottom:10px;color:var(--ink)}
       <div class="tl-item"><div class="tl-year">2020—2021</div><div class="tl-t">从零开始</div><div class="tl-d">写下第一个 HTML 页面，把课堂作业一份份传上 GitHub。</div></div>
       <div class="tl-item"><div class="tl-year">2023</div><div class="tl-t">整理与备份</div><div class="tl-d">建立 XIAO 主页，把散落的作品收拢到一处。</div></div>
       <div class="tl-item"><div class="tl-year">2025</div><div class="tl-t">尘封的档案</div><div class="tl-d">仓库静静躺着，成为一段学生时代的数字化石。</div></div>
-      <div class="tl-item"><div class="tl-year">2026</div><div class="tl-t">重新整理</div><div class="tl-d">把 19 个项目全部重写为现代版本，同时完整保留旧版入口。</div></div>
+      <div class="tl-item"><div class="tl-year">2026</div><div class="tl-t">重新整理</div><div class="tl-d">把 17 个可用项目重写为现代版本，移除 2 个失效应用，旧版入口完整保留。</div></div>
     </div>
   </div>
 </section>
@@ -247,7 +244,7 @@ footer .logo{justify-content:center;margin-bottom:10px;color:var(--ink)}
 <script>
 // stat counters
 function count(el,to,suffix){let s=0;const step=Math.max(1,Math.ceil(to/30));const t=setInterval(()=>{s+=step;if(s>=to){s=to;clearInterval(t)}el.textContent=s+''+(suffix||'')},40)}
-setTimeout(()=>{count(document.getElementById('n1'),19,'');count(document.getElementById('n2'),766,'+');count(document.getElementById('n3'),6,'')},400);
+setTimeout(()=>{count(document.getElementById('n1'),17,'');count(document.getElementById('n2'),766,'+');count(document.getElementById('n3'),6,'')},400);
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.card,.reveal').forEach(el=>io.observe(el));
