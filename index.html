@@ -65,14 +65,13 @@ nav{position:sticky;top:0;z-index:60;background:rgba(241,240,234,.9);backdrop-fi
 h1{
   font-family:var(--sans);
   font-weight:700;
-  font-size:clamp(52px,9.2vw,132px);
-  line-height:.98;
-  letter-spacing:-.055em;
+  font-size:clamp(46px,7.4vw,100px);
+  line-height:1.08;
+  letter-spacing:-.045em;
   margin:46px 0 0;
 }
-h1 .line{display:block}
-h1 .ind{padding-left:clamp(0px,9vw,150px)}
-h1 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+h1 .line{display:block;white-space:nowrap}
+h1 .ind{padding-left:clamp(0px,6vw,80px)}
 h1 .pd{color:var(--accent)}
 .hero-baseline{
   display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;
@@ -179,10 +178,11 @@ footer{padding:70px 0 46px}
   .wrap,.nav-in{padding:0 20px}
   .nav-links{gap:16px}
   .nav-links a:nth-child(-n+3){display:none}
-  h1{font-size:clamp(44px,13vw,72px);letter-spacing:-.05em}
+  h1{font-size:clamp(30px,8.6vw,38px);letter-spacing:-.04em;margin-top:38px}
   .hero-top .col{gap:18px}
-  .hero-top .col .micro:nth-child(2){display:none}
+  .hero-top .col .micro:nth-child(2),.hero-top > .micro{display:none}
   .hero-baseline{grid-template-columns:1fr}
+  .hero-baseline .lede{font-size:14px;overflow-wrap:anywhere}
   .sec-head{grid-template-columns:1fr;gap:10px;margin-bottom:44px}
   .sec-head .idx{padding-top:0}
   section{padding:74px 0}
@@ -221,7 +221,7 @@ footer{padding:70px 0 46px}
 
     <h1>
       <span class="line">把想法，</span>
-      <span class="line ind">做成能<span class="it">跑</span>起来的<span class="it">东西</span><span class="pd">.</span></span>
+      <span class="line ind">做成能跑起来的东西<span class="pd">.</span></span>
     </h1>
 
     <div class="hero-baseline">
