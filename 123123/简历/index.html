@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>肖刚 · 个人简历</title>
+<title>肖刚 · Java 全栈开发工程师</title>
 <style>
   :root{
     --bg:#fafaf9; --card:#ffffff; --line:#e7e7e5;
@@ -16,39 +16,30 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:var(--font);color:var(--ink);background:var(--bg);
-    min-height:100vh;line-height:1.6;position:relative;overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(560px 400px at 6% -8%,var(--lav),transparent 70%),
-      radial-gradient(520px 400px at 96% 2%,var(--aqua),transparent 70%),
-      radial-gradient(460px 360px at 88% 98%,var(--pink),transparent 70%),
-      radial-gradient(460px 360px at 2% 92%,var(--sun),transparent 70%);
-    opacity:.6;
-  }
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100vh;line-height:1.6;position:relative;overflow-x:-hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(560px 400px at 6% -8%,var(--lav),transparent 70%),radial-gradient(520px 400px at 96% 2%,var(--aqua),transparent 70%),radial-gradient(460px 360px at 88% 98%,var(--pink),transparent 70%),radial-gradient(460px 360px at 2% 92%,var(--sun),transparent 70%);opacity:.6}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
   .topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
   .topbar .wrap{display:flex;align-items:center;gap:16px;height:64px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.2px}
-  .brand .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--indigo);color:#fff;font-size:.85rem;box-shadow:0 6px 16px rgba(79,70,229,.22)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+  .brand .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--indigo);color:#fff;font-size:.85rem}
   .spacer{flex:1}
   .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:12px;cursor:pointer;font-size:.86rem;font-weight:600;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 1px 2px rgba(24,24,27,.04);display:inline-block}
   .btn:hover{border-color:#d4d4d8;transform:translateY(-2px);box-shadow:var(--shadow)}
-
-  .hero{padding:56px 0 30px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .hero{padding:52px 0 30px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
   .avatar{width:124px;height:124px;border-radius:24px;object-fit:cover;background:var(--lav);box-shadow:0 14px 40px rgba(79,70,229,.18);border:1px solid var(--line);flex-shrink:0}
-  .hero .info h1{font-size:2.6rem;letter-spacing:2px;font-weight:800}
+  .hero .info h1{font-size:2.5rem;letter-spacing:1px;font-weight:800}
   .hero .info h1 span{color:var(--indigo);background:linear-gradient(transparent 72%,var(--lav));padding:0 2px}
-  .hero .info .role{color:var(--mint);font-size:1.05rem;margin:6px 0 14px;font-weight:700}
+  .hero .info .role{color:var(--mint);font-size:1.05rem;margin:6px 0 6px;font-weight:700}
+  .hero .info .summary{color:var(--muted);font-size:.9rem;max-width:720px;margin-bottom:12px}
   .tags{display:flex;gap:8px;flex-wrap:wrap}
   .tags span{font-size:.78rem;padding:5px 12px;border-radius:99px;background:var(--lav);border:1px solid #c7d2fe;color:var(--indigo);font-weight:500}
   .tags span.c{background:var(--aqua);border-color:#99f6e4;color:#0f766e}
-
+  .viewOrig{text-align:center;margin-bottom:20px}
+  .origImg{display:none;width:100%;max-width:700px;margin:20px auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .origImg.show{display:block;animation:fadeUp .35s ease both}
   .layout{display:grid;grid-template-columns:300px 1fr;gap:22px;padding-bottom:40px;align-items:start}
   .side,.main-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);height:max-content;animation:fadeUp .65s ease both}
   .main-card{animation-delay:.08s}
@@ -66,33 +57,31 @@
   ul.clean{list-style:none}
   ul.clean li{font-size:.88rem;padding:6px 0 6px 18px;position:relative;color:var(--ink);line-height:1.7}
   ul.clean li::before{content:'';position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--mint)}
-
   .entry{margin-bottom:24px;padding-left:20px;border-left:2px solid var(--lav);position:relative}
   .entry:last-child{margin-bottom:0}
   .entry::before{content:'';position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 4px var(--lav)}
   .entry h3{font-size:1rem;margin-bottom:4px;font-weight:700}
+  .entry .org{color:var(--muted);font-size:.84rem;font-weight:600}
   .entry .meta{color:var(--mint);font-size:.82rem;margin-bottom:10px;font-weight:600}
   .entry ul{list-style:none}
   .entry li{font-size:.88rem;color:var(--ink);padding:4px 0 4px 18px;position:relative;line-height:1.7}
   .entry li::before{content:'▸';position:absolute;left:0;color:var(--indigo)}
+  .entry li b{color:var(--indigo)}
+  .ph{background:#fef3c7;border-radius:5px;padding:1px 5px;color:#92400e;font-size:.8em}
+  .highlight{background:linear-gradient(transparent 66%,var(--aqua));font-weight:700}
   .honor li::before{content:'🏆';font-size:.8rem}
-
-  .viewOrig{text-align:center;margin-bottom:24px}
-  .origImg{display:none;width:100%;max-width:700px;margin:20px auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
-  .origImg.show{display:block;animation:fadeUp .35s ease both}
   footer{text-align:center;color:var(--muted);font-size:.82rem;padding:0 20px 44px}
-
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .reveal{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% cover 22%}
   @media (prefers-reduced-motion:reduce){.reveal,.side,.main-card,.origImg{animation:none;opacity:1;transform:none}*{scroll-behavior:auto!important}}
   @media(max-width:840px){.layout{grid-template-columns:1fr}.hero .info h1{font-size:2.1rem}.side,.main-card{height:auto}}
   @media print{
-    body{background:#fff;color:#222}
-    body::before{display:none}
+    body{background:#fff;color:#222}body::before{display:none}
     .topbar,.viewOrig{display:none}
     .side,.main-card{background:#fff;border-color:#e7e7e5;box-shadow:none;color:#222;animation:none}
-    .kv span:first-child,.entry .meta{color:#555}
+    .kv span:first-child,.entry .meta,.entry .org{color:#555}
     .hero .info h1 span{color:#222;background:none}
+    .ph{background:none;color:#222}
   }
 </style>
 </head>
@@ -111,7 +100,8 @@
     <img class="avatar" src="jl.png" alt="肖刚">
     <div class="info">
       <h1>肖 <span>刚</span></h1>
-      <div class="role">网页设计 · Web 前端开发</div>
+      <div class="role">Java 全栈开发工程师 · 医疗信息化</div>
+      <p class="summary">2 年医疗信息化全栈经验，覆盖<span class="highlight">需求对接 → 开发 → 部署 → 排错 → 验收 → 回款</span>完整闭环。熟悉 Java 全栈与信创（openEuler / 麒麟）离线部署，具备本地大模型（Ollama / qwen3 / bge-m3）与 GPU 虚拟化适配落地经验，长期服务于医院内网、无外网、私有化 AI 场景。</p>
       <div class="tags">
         <span>中共党员</span><span class="c">1999.12 出生</span>
         <span>湖北汉川人</span><span class="c">现居武汉</span>
@@ -133,84 +123,186 @@
         <div class="kv"><span>现居地</span><span>湖北武汉</span></div>
         <div class="kv"><span>出生年月</span><span>1999.12</span></div>
         <div class="kv"><span>政治面貌</span><span>中共党员</span></div>
-        <div class="kv"><span>求职意向</span><span>网页设计</span></div>
+        <div class="kv"><span>工作年限</span><span>2 年</span></div>
+        <div class="kv"><span>求职意向</span><span>Java 全栈开发</span></div>
       </div>
       <div class="sec">
         <h2><span class="n">📞</span> 联系方式</h2>
         <div class="kv"><span>电话</span><span>189-8645-6896</span></div>
         <div class="kv"><span>邮箱</span><span>2217937757@qq.com</span></div>
+        <div class="kv"><span>GitHub</span><span>github.com/2217937757</span></div>
       </div>
       <div class="sec">
         <h2><span class="n">⚡</span> 技术能力</h2>
-        <div class="skill"><b>网页设计</b><div class="bar"><i style="width:90%"></i></div></div>
-        <div class="skill"><b>HTML / CSS / JavaScript</b><div class="bar"><i style="width:88%"></i></div></div>
-        <div class="skill"><b>Office 办公软件</b><div class="bar"><i style="width:85%"></i></div></div>
-        <div class="skill"><b>沟通表达</b><div class="bar"><i style="width:82%"></i></div></div>
+        <div class="skill"><b>Java 后端 / Spring 生态</b><div class="bar"><i style="width:88%"></i></div></div>
+        <div class="skill"><b>前端 HTML / CSS / JavaScript</b><div class="bar"><i style="width:85%"></i></div></div>
+        <div class="skill"><b>数据库（Oracle / MySQL）</b><div class="bar"><i style="width:82%"></i></div></div>
+        <div class="skill"><b>信创 / 离线部署（openEuler / 麒麟）</b><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="skill"><b>本地大模型（Ollama / qwen3 / bge-m3）</b><div class="bar"><i style="width:75%"></i></div></div>
+        <div class="skill"><b>实施交付 / 验收回款</b><div class="bar"><i style="width:90%"></i></div></div>
+      </div>
+      <div class="sec">
+        <h2><span class="n">🧰</span> 关键词</h2>
+        <ul class="clean">
+          <li>HIS / CDSS / LIS 医疗信息系统</li>
+          <li>ICD 编码、参考区间、六类诊断同步</li>
+          <li>JDK / Tomcat / ES / IK / Redis 部署</li>
+          <li>GPU 直通 / 虚拟化适配（P40 / L40S / 昇腾）</li>
+          <li>证书轮换 / HTTPS / 多域名运维</li>
+        </ul>
       </div>
       <div class="sec">
         <h2><span class="n">🗣</span> 语言能力</h2>
         <ul class="clean">
-          <li>普通话流利</li>
-          <li>具有良好的沟通表达能力</li>
+          <li>普通话流利，具有良好的沟通表达能力</li>
+          <li>具备医院信息科、客户方需求对接与汇报经验</li>
         </ul>
       </div>
     </aside>
 
     <main class="main-card">
+      <!-- 工作经历 -->
+      <div class="sec">
+        <h2><span class="n">💼</span> 工作经历</h2>
+        <div class="entry">
+          <h3>Java 全栈开发 / 医疗信息化实施</h3>
+          <div class="org">【待填写：公司名称 / 客户主体，如「某某科技有限公司（驻院）」】</div>
+          <div class="meta">2024.XX — 至今（2 年）</div>
+          <ul>
+            <li><b>全链路闭环</b>：负责医疗信息化项目从需求对接、开发、部署、排错到验收与<span class="highlight">回款</span>的完整交付，覆盖 <span class="ph">X</span> 家医院。</li>
+            <li><b>技术栈</b>：Java 全栈 + Oracle/MySQL + Elasticsearch/IK，适配 openEuler / 麒麟信创环境，完成多组件离线部署。</li>
+            <li><b>本地 AI 落地</b>：基于 Ollama 对接 qwen3 / bge-m3 本地大模型，完成 GPU 虚拟化适配与知识库（KB/RW）集成。</li>
+            <li><b>客户沟通</b>：直接对接医院信息科与临床科室，输出验收材料并推动 <span class="ph">XX</span> 万元项目回款。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 项目经历 -->
+      <div class="sec">
+        <h2><span class="n">🚀</span> 项目经历</h2>
+        <div class="entry">
+          <h3>临床决策支持系统（CDSS）五级项目</h3>
+          <div class="org">医疗信息化 · 医院内网私有化部署</div>
+          <div class="meta">2024.XX — 2025.XX</div>
+          <ul>
+            <li>完成 CDSS 五级能力建设，覆盖合理用药、诊疗逻辑校验与 <b>六类诊断同步</b>。</li>
+            <li>解决 <span class="ph">X</span> 台虚拟机 <b>GPU 直通识别失败</b>问题，完成 Tesla P40 / L40S / 昇腾硬件评估与虚拟化适配，保障本地大模型按时上线。</li>
+            <li>基于 ICD 编码、参考区间等医疗数据规则构建质控逻辑，服务临床决策场景。</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>检验检查质控平台（邵东）</h3>
+          <div class="org">邵东中医医院 · 检验/检查质量管控</div>
+          <div class="meta">2025.XX — 2025.XX</div>
+          <ul>
+            <li>完成 <b>477 项</b>字典到人卫知识库的映射，基于 Oracle 19c 实现检验检查数据标准化与质控。</li>
+            <li>推动参考区间、项目字典的口径统一，提升检验结果一致性与可比性。</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>心理健康平台（多院区交付）</h3>
+          <div class="org">衡山 / 益阳 / 张家界等多家医院</div>
+          <div class="meta">2025.XX — 2026.XX</div>
+          <ul>
+            <li>负责心理健康平台在多院区的部署、验收材料编制与现场支持。</li>
+            <li>主导 <span class="ph">X</span> 家医院平台验收，完成 <span class="ph">XX</span> 万元<span class="highlight">回款</span>，形成可复用的交付清单。</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>人卫 Inside 知识库平台</h3>
+          <div class="org">人卫知识库 · kgbase / KB / RW 模块</div>
+          <div class="meta">2025.XX — 2026.XX</div>
+          <ul>
+            <li>独立完成 <b>JDK / Tomcat / ES / IK / MySQL / Redis</b> 六组件离线部署，部署周期由 <span class="ph">X</span> 天缩短至 <span class="ph">X</span> 天。</li>
+            <li>解决节点恢复、知识包缺失等 <span class="ph">X</span> 类现场疑难问题，沉淀排障清单。</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>医院微信小程序（审核申诉）</h3>
+          <div class="org">ymxt-wechat · 医院服务小程序</div>
+          <div class="meta">2025.XX</div>
+          <ul><li>负责微信小程序的审核对接与申诉处理，保障医院线上服务正常上线。</li></ul>
+        </div>
+        <div class="entry">
+          <h3>弘昌文印 HTTPS 改造</h3>
+          <div class="org">hc-print · 多服务器证书运维</div>
+          <div class="meta">2025.XX</div>
+          <ul><li>完成 <span class="ph">8</span> 个域名 SSL 证书的轮换与 HTTPS 改造，保障文印系统传输安全与连续可用。</li></ul>
+        </div>
+      </div>
+
+      <!-- 教育背景 -->
       <div class="sec">
         <h2><span class="n">🎓</span> 教育背景</h2>
         <div class="entry">
           <h3>湖北工程学院 · 计算机科学与技术（本科）</h3>
-          <div class="meta">2021.9 — 至今</div>
-          <ul><li>主修课程：数据结构、操作系统、计算机网络、Linux、Python 语言程序设计、MySQL 数据库</li></ul>
+          <div class="meta">2021.09 — 2025.06（已毕业）</div>
+          <ul><li>主修：数据结构、操作系统、计算机网络、Linux、Python 程序设计、MySQL 数据库。</li></ul>
         </div>
         <div class="entry">
           <h3>武汉职业技术学院 · 计算机应用技术（专科）</h3>
-          <div class="meta">2019.9 — 2022.6</div>
-          <ul><li>主修课程：HTML、CSS、JavaScript 网页设计，PHP 超文本预处理，MySQL 数据库管理</li></ul>
+          <div class="meta">2019.09 — 2022.06</div>
+          <ul><li>主修：HTML / CSS / JavaScript 网页设计、PHP、MySQL 数据库管理。</li></ul>
         </div>
       </div>
 
+      <!-- 个人项目 -->
       <div class="sec">
-        <h2><span class="n">💼</span> 学习实践</h2>
+        <h2><span class="n">🧪</span> 个人项目</h2>
         <div class="entry">
-          <h3>资助中心助理 · 勤工俭学岗位</h3>
-          <div class="meta">2019.9 — 2022.6</div>
+          <h3>Gomoku · 人机对战五子棋 AI</h3>
+          <div class="org">Python / Pygame · 模块化重构（v4.0）</div>
           <ul>
-            <li>熟练运用 Word、Excel 软件协助老师完成工作</li>
-            <li>收集整理奖助学金、义务兵学费补偿、大学生医保报销等材料</li>
-            <li>认真热情对待需要帮助的学生</li>
+            <li>将 2900+ 行单体代码重构为 <b>gomoku_game/</b> 模块化包（搜索/评估/威胁/渲染分离），AI 采用 VCF/VCT + α-β 剪枝 + Zobrist 置换表。</li>
+            <li>后台线程计算保证 UI 流畅，配套 18 个测试脚本，采用 Conventional Commits 与规范 README。</li>
           </ul>
         </div>
         <div class="entry">
-          <h3>江苏南京武警 · 履行义务</h3>
-          <div class="meta">2017.9 — 2019.9</div>
-          <ul><li>服役期间圆满完成上级分配任务，与战友关系良好</li></ul>
+          <h3>mermaid_output · Mermaid 转图片工具</h3>
+          <div class="org">Python / Tkinter / Playwright</div>
+          <ul><li>基于 Playwright + Chromium 的流程图转图片工具，支持 GUI 编辑、依赖自检与跨平台导出。</li></ul>
         </div>
       </div>
 
+      <!-- 其他经历 -->
+      <div class="sec">
+        <h2><span class="n">🎖️</span> 其他经历</h2>
+        <div class="entry">
+          <h3>江苏南京武警 · 履行义务</h3>
+          <div class="meta">2017.09 — 2019.09</div>
+          <ul><li>服役期间圆满完成上级分配任务，培养了吃苦耐劳、纪律严明的作风。</li></ul>
+        </div>
+        <div class="entry">
+          <h3>资助中心助理 · 勤工俭学</h3>
+          <div class="meta">2019.09 — 2022.06</div>
+          <ul><li>协助老师完成奖助学金、学费补偿、医保报销等材料整理，熟练使用 Word / Excel。</li></ul>
+        </div>
+      </div>
+
+      <!-- 荣誉 -->
       <div class="sec">
         <h2><span class="n">🏅</span> 荣誉奖励</h2>
         <ul class="clean honor">
-          <li>军训优秀学员</li>
-          <li>2020 年学校举办"网页设计大赛"小组赛一等奖</li>
-          <li>学校 42 期入党积极分子学员</li>
-          <li>2019 年优秀学生干部</li>
+          <li>2020 年学校"网页设计大赛"小组赛一等奖</li>
+          <li>2019 年优秀学生干部、军训优秀学员</li>
+          <li>学校第 42 期入党积极分子学员</li>
         </ul>
       </div>
 
+      <!-- 自我评价 -->
       <div class="sec">
         <h2><span class="n">✍️</span> 自我评价</h2>
         <ul class="clean">
-          <li>在校担任班长一职，多次策划组织活动，专业成绩优秀，具备较强学习能力和适应能力，有团队精神，能快速融入新团队</li>
-          <li>部队大熔炉造就我勤俭节约、吃苦耐劳等优秀品质，思想信念坚定</li>
+          <li>具备医疗信息化全栈开发与交付闭环能力，从需求到回款全程 responsible，能独立推动项目落地。</li>
+          <li>熟悉医院内网、无外网、信创与私有化 AI 等特殊场景，能在受限环境下完成部署与排障。</li>
+          <li>部队经历造就吃苦耐劳、执行力强的品质；在校担任班长，具备良好的沟通协调与团队精神。</li>
         </ul>
       </div>
     </main>
   </div>
 </div>
 
-<footer>肖刚 · 个人简历 &nbsp;|&nbsp; 让每一份经历都被看见</footer>
+<footer>肖刚 · Java 全栈开发工程师 &nbsp;|&nbsp; <span class="ph">黄色标注为待核对占位，请填写真实数字后对外使用</span></footer>
 
 <script>
 document.getElementById('toggleOrig').onclick=function(){
