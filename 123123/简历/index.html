@@ -14,26 +14,30 @@ a{color:inherit;text-decoration:none}
 .toolbar .name{font-weight:700;letter-spacing:.5px;margin-right:auto}
 .toolbar a{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:6px}
 .toolbar a:hover{border-color:var(--ink);color:var(--ink)}
-.page{max-width:900px;margin:24px auto;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.06);padding:48px 56px}
-header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:24px}
+.page{max-width:900px;margin:24px auto;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.06);padding:44px 52px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:22px}
 header h1{font-size:30px;letter-spacing:2px;font-weight:800;margin-bottom:6px}
-header .title{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:14px}
+header .title{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:12px}
 header .contact{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px}
 header .contact span{white-space:nowrap}
-section{margin-bottom:26px}
-section h2{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px;color:var(--ink)}
+section{margin-bottom:24px}
+section h2{font-size:14px;font-weight:700;letter-spacing:1px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:13px;color:var(--ink)}
 .summary{font-size:13.5px;color:var(--ink);line-height:1.8}
 .summary strong{font-weight:700}
-.job{margin-bottom:18px}
+.job{margin-bottom:17px}
 .job:last-child{margin-bottom:0}
 .job .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .job .org{font-size:14.5px;font-weight:700}
 .job .role{font-size:13px;color:var(--muted);font-weight:500}
 .job .date{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.job ul{list-style:none;margin-top:7px}
+.job ul{list-style:none;margin-top:6px}
 .job li{font-size:13px;line-height:1.75;padding-left:15px;position:relative;color:#27272a}
 .job li::before{content:"–";position:absolute;left:0;color:var(--muted)}
 .job li b{font-weight:700}
+.dim{margin-bottom:12px}
+.dim:last-child{margin-bottom:0}
+.dim .t{font-weight:700;font-size:13.5px;color:var(--accent);margin-bottom:2px}
+.dim p{font-size:13px;color:#27272a;line-height:1.75}
 .education{margin-bottom:12px}
 .education .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .education .school{font-weight:700;font-size:14px}
@@ -44,8 +48,8 @@ section h2{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppe
 .tagline b{color:var(--ink)}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px}
 .skills div{padding:3px 0}
-.skills b{display:inline-block;min-width:96px;color:var(--muted);font-weight:500}
-footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.skills b{display:inline-block;min-width:92px;color:var(--muted);font-weight:500}
+footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;padding-top:14px;border-top:1px solid var(--line-soft)}
 @media(max-width:700px){.page{padding:28px 22px}.two-col,.skills{grid-template-columns:1fr}}
 @media print{body{background:#fff}.toolbar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}}
 </style>
@@ -60,7 +64,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
 <div class="page">
   <header>
     <h1>肖 刚</h1>
-    <div class="title">AI 辅助开发工程师 · 医疗信息化交付</div>
+    <div class="title">医疗信息化交付负责人 · AI 辅助开发</div>
     <div class="contact">
       <span>1999.12</span>
       <span>湖北汉川人 · 现居长沙</span>
@@ -73,21 +77,44 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
 
   <section>
     <h2>个人简介</h2>
-    <p class="summary">2 年医疗信息化从业经验，毕业后加入创星人工智能研究院股份有限公司。擅长<strong>借助 AI 工具高效完成代码编写、调试与文档整理</strong>，把需求快速转化为可运行、可交付的系统；覆盖需求对接、开发、部署、排错、验收与回款的完整闭环。参与 CDSS 四级 10 家、五级 1 家及心理健康平台 6 家医院的建设与交付，多项任务并行推进。熟悉医院内网、无外网、信创与本地大模型等场景的落地流程。</p>
+    <p class="summary">2 年医疗信息化项目交付经验，毕业后加入创星人工智能研究院股份有限公司。同时负责心理健康平台、CDSS 机构字典映射、弘昌文印三条产品线的实施交付，覆盖多院部署、安全整改、现场问题闭环至<strong>验收回款</strong>全流程。擅长将一次性交付沉淀为可复制的工具包与标准流程，并借助 AI 工具提升代码编写、调试与文档整理效率。</p>
   </section>
 
   <section>
     <h2>工作经历</h2>
     <div class="job">
       <div class="row">
-        <div><span class="org">创星人工智能研究院股份有限公司</span> <span class="role">（创星集团子公司）· AI 辅助开发 / 项目交付</span></div>
+        <div><span class="org">创星人工智能研究院股份有限公司</span> <span class="role">（创星集团子公司）· 项目交付 / AI 辅助开发</span></div>
         <div class="date">2025.07 — 至今</div>
       </div>
       <ul>
-        <li>毕业后加入公司，负责医疗信息化项目从需求对接、开发、部署到验收与回款的全流程交付。</li>
-        <li>借助 AI 工具完成代码编写、调试与问题定位，提升多项目并行的交付效率。</li>
-        <li>对接医院信息科与临床科室，推动多院区系统的落地、验收与回款。</li>
+        <li>毕业后加入公司，负责医疗信息化项目的实施交付，同期并行推进多条产品线、覆盖多家医院。</li>
+        <li>统筹部署、安全整改、现场问题闭环与验收回款，直接对接医院信息科、厂商与临床科室。</li>
       </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>项目管理与交付</h2>
+    <div class="dim">
+      <div class="t">项目群并行管理</div>
+      <p>同期负责心理健康平台（张家界、衡山、益阳等多院）、CDSS 机构字典映射（洞口、邵东、零陵等 3 家）、弘昌文印（多校上线）三条产品线，统筹部署排期、资源协调与交付节奏。</p>
+    </div>
+    <div class="dim">
+      <div class="t">交付标准化建设</div>
+      <p>将新院部署沉淀为「建库脚本 + 一键安装 + 部署说明」标准件，配套升级 SOP 与回滚方案，并把 5 家医院前端纳入统一分支管理；使部署从一次性交付转为工具包 + 标准流程，支撑多院落地与迁移，减少人工值守。</p>
+    </div>
+    <div class="dim">
+      <div class="t">风险识别与合规整改</div>
+      <p>组织渗透测试整改，逐条定位 11 项漏洞根因并分类处置；针对 SSO 安全性问题主导长沙县独立鉴权改造，并落地防爆破限流策略。</p>
+    </div>
+    <div class="dim">
+      <div class="t">现场交付与干系人沟通</div>
+      <p>对报告输出等多类现场问题逐项定位根因，分别输出院方可直接执行的正式发布包与「诊断 + SQL + 操作说明」处置包；对接信息科、厂商与临床科室，完成医生培训与问题闭环。</p>
+    </div>
+    <div class="dim">
+      <div class="t">验收沉淀与回款</div>
+      <p>推进验收材料编制、签字流程与回款跟进；沉淀四份操作手册与培训材料，完成 1031 次计价测试验证。</p>
     </div>
   </section>
 
@@ -99,9 +126,9 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>参与 CDSS 四级 10 家、五级 1 家医院建设，覆盖合理用药、诊疗逻辑校验与诊断同步等场景。</li>
-        <li>配合完成本地大模型相关环境适配与部署，保障系统在医院内网环境运行。</li>
-        <li>根据临床反馈调整规则配置与数据口径，支撑验收交付。</li>
+        <li><b>职责</b>：负责机构字典映射与规则配置调整，配合完成本地大模型环境适配，保障系统在医院内网运行。</li>
+        <li><b>范围</b>：覆盖洞口、邵东、零陵等机构，四级 10 家、五级 1 家医院。</li>
+        <li><b>结果</b>：完成多院系统落地与规则口径统一，支撑项目验收交付。</li>
       </ul>
     </div>
     <div class="job">
@@ -110,8 +137,8 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>负责心理健康平台在 6 家医院的部署、现场支持与验收材料编制。</li>
-        <li>对接医院信息科与临床科室，推动项目验收与回款，形成可复用的交付清单。</li>
+        <li><b>职责</b>：负责张家界、衡山、益阳等 6 家医院的部署、现场支持与验收材料编制。</li>
+        <li><b>结果</b>：完成多院交付与验收跟进，形成可复用的部署与验收清单。</li>
       </ul>
     </div>
     <div class="job">
@@ -119,20 +146,28 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div><span class="org">检验检查质控平台（邵东中医医院）</span></div>
         <div class="date">并行推进</div>
       </div>
-      <ul>
-        <li>完成 477 项字典到人卫知识库的映射，支撑检验检查数据标准化与质控。</li>
-        <li>配合完成参考区间与项目字典口径统一，提升检验结果一致性。</li>
-      </ul>
+      <ul><li>完成 477 项字典到人卫知识库的映射，支撑检验检查数据标准化与质控口径统一。</li></ul>
     </div>
     <div class="job">
       <div class="row">
         <div><span class="org">人卫 Inside 知识库平台</span> <span class="role">kgbase / KB / RW 模块</span></div>
         <div class="date">并行推进</div>
       </div>
-      <ul>
-        <li>完成 JDK / Tomcat / ES / IK / MySQL / Redis 等组件的离线部署，支撑知识库在无外网环境运行。</li>
-        <li>处理节点恢复、知识包缺失等现场问题，沉淀排障清单。</li>
-      </ul>
+      <ul><li>完成 JDK / Tomcat / ES / IK / MySQL / Redis 组件的离线部署，处理节点恢复、知识包缺失等现场问题，沉淀排障清单。</li></ul>
+    </div>
+    <div class="job">
+      <div class="row">
+        <div><span class="org">弘昌文印（多校上线）</span> <span class="role">测试验收 / 文档 / 数据 / 发布 / 运维保障</span></div>
+        <div class="date">并行推进</div>
+      </div>
+      <ul><li>负责测试验收、文档编写、数据整理、版本发布与运维保障，完成 8 个域名 SSL 证书轮换与 HTTPS 改造。</li></ul>
+    </div>
+    <div class="job">
+      <div class="row">
+        <div><span class="org">长沙县独立鉴权改造</span></div>
+        <div class="date">并行推进</div>
+      </div>
+      <ul><li>针对 SSO 安全性问题主导独立鉴权改造；当前已完成部署、系统大体可用，尚未正式投入使用。</li></ul>
     </div>
     <div class="job">
       <div class="row">
@@ -140,13 +175,6 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul><li>负责小程序审核对接与申诉处理，保障医院线上服务正常上线。</li></ul>
-    </div>
-    <div class="job">
-      <div class="row">
-        <div><span class="org">弘昌文印 HTTPS 改造</span></div>
-        <div class="date">并行推进</div>
-      </div>
-      <ul><li>完成 8 个域名 SSL 证书轮换与 HTTPS 改造，保障文印系统传输安全与连续可用。</li></ul>
     </div>
   </section>
 
@@ -165,12 +193,12 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
     <div>
       <h2>技能</h2>
       <div class="skills">
+        <div><b>项目交付</b>多院并行 / 验收回款</div>
         <div><b>AI 工具</b>代码生成 / 调试 / 文档</div>
+        <div><b>部署运维</b>离线部署 / 国产化环境</div>
+        <div><b>数据库</b>Oracle / MySQL</div>
         <div><b>后端</b>Java（了解 / 能落地）</div>
         <div><b>前端</b>HTML / CSS / JavaScript</div>
-        <div><b>数据库</b>Oracle / MySQL</div>
-        <div><b>部署</b>离线部署 / 国产化环境</div>
-        <div><b>交付</b>验收 / 回款 / 现场支持</div>
       </div>
     </div>
   </section>
@@ -178,15 +206,11 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
   <section>
     <h2>个人项目（AI 辅助完成）</h2>
     <div class="job">
-      <div class="row">
-        <div><span class="org">Gomoku</span> <span class="role">人机对战五子棋 · Python</span></div>
-      </div>
+      <div class="row"><div><span class="org">Gomoku</span> <span class="role">人机对战五子棋 · Python</span></div></div>
       <ul><li>借助 AI 工具完成的练手项目，实现人机对战、计时与棋谱功能，并完成模块化整理与测试。</li></ul>
     </div>
     <div class="job">
-      <div class="row">
-        <div><span class="org">mermaid_output</span> <span class="role">Mermaid 转图片工具 · Python</span></div>
-      </div>
+      <div class="row"><div><span class="org">mermaid_output</span> <span class="role">Mermaid 转图片工具 · Python</span></div></div>
       <ul><li>借助 AI 工具完成的小工具，支持 GUI 编辑与图片导出，用于日常文档配图。</li></ul>
     </div>
   </section>
@@ -200,7 +224,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
     </p>
   </section>
 
-  <footer>肖刚 · AI 辅助开发工程师 · 医疗信息化交付</footer>
+  <footer>肖刚 · 医疗信息化交付负责人 · AI 辅助开发</footer>
 </div>
 </body>
 </html>
