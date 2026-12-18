@@ -5,16 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>肖刚 · 简历</title>
 <style>
-:root{
-  --paper:#ffffff; --bg:#f4f4f5; --line:#d4d4d8; --line-soft:#e4e4e7;
-  --ink:#18181b; --muted:#52525b; --accent:#1e40af;
-}
+:root{--paper:#fff;--bg:#f4f4f5;--line:#d4d4d8;--line-soft:#e4e4e7;--ink:#18181b;--muted:#52525b;--accent:#1e40af}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.65; font-size:14px;
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:14px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .toolbar{background:#fff;border-bottom:1px solid var(--line-soft);padding:12px 0}
 .toolbar .inner{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:10px}
@@ -28,10 +21,7 @@ header .title{font-size:15px;color:var(--accent);font-weight:600;margin-bottom:1
 header .contact{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 20px}
 header .contact span{white-space:nowrap}
 section{margin-bottom:26px}
-section h2{
-  font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-  border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px;color:var(--ink);
-}
+section h2{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px;color:var(--ink)}
 .summary{font-size:13.5px;color:var(--ink);line-height:1.8}
 .summary strong{font-weight:700}
 .job{margin-bottom:18px}
@@ -55,13 +45,9 @@ section h2{
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px}
 .skills div{padding:3px 0}
 .skills b{display:inline-block;min-width:96px;color:var(--muted);font-weight:500}
-.ph{background:#fef08a;color:#713f12;padding:0 4px;border-radius:3px}
 footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;padding-top:16px;border-top:1px solid var(--line-soft)}
 @media(max-width:700px){.page{padding:28px 22px}.two-col,.skills{grid-template-columns:1fr}}
-@media print{
-  body{background:#fff}.toolbar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}
-  .ph{background:none;color:#000}
-}
+@media print{body{background:#fff}.toolbar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}}
 </style>
 </head>
 <body>
@@ -74,7 +60,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
 <div class="page">
   <header>
     <h1>肖 刚</h1>
-    <div class="title">Java 全栈开发工程师 · 医疗信息化</div>
+    <div class="title">AI 辅助开发工程师 · 医疗信息化交付</div>
     <div class="contact">
       <span>1999.12</span>
       <span>湖北汉川人 · 现居长沙</span>
@@ -87,20 +73,20 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
 
   <section>
     <h2>个人简介</h2>
-    <p class="summary">2 年医疗信息化全栈开发经验，覆盖<strong>需求对接、开发、部署、排错、验收与回款</strong>完整闭环。毕业后加入创星人工智能研究院股份有限公司，长期服务于医院内网、无外网、信创与私有化 AI 场景。熟悉 Java 全栈、Oracle/MySQL、Elasticsearch/IK，具备 openEuler / 麒麟离线部署与本地大模型（Ollama / qwen3 / bge-m3）落地经验，参与 CDSS 四级 10 家、五级 1 家及心理健康平台 6 家医院的建设与交付。</p>
+    <p class="summary">2 年医疗信息化从业经验，毕业后加入创星人工智能研究院股份有限公司。擅长<strong>借助 AI 工具高效完成代码编写、调试与文档整理</strong>，把需求快速转化为可运行、可交付的系统；覆盖需求对接、开发、部署、排错、验收与回款的完整闭环。参与 CDSS 四级 10 家、五级 1 家及心理健康平台 6 家医院的建设与交付，多项任务并行推进。熟悉医院内网、无外网、信创与本地大模型等场景的落地流程。</p>
   </section>
 
   <section>
     <h2>工作经历</h2>
     <div class="job">
       <div class="row">
-        <div><span class="org">创星人工智能研究院股份有限公司</span> <span class="role">（创星集团子公司）· Java 全栈开发</span></div>
+        <div><span class="org">创星人工智能研究院股份有限公司</span> <span class="role">（创星集团子公司）· AI 辅助开发 / 项目交付</span></div>
         <div class="date">2025.07 — 至今</div>
       </div>
       <ul>
-        <li>毕业后加入公司，负责医疗信息化项目从需求对接、开发、部署、排错到验收与回款的全流程交付。</li>
-        <li>参与多项医院信息化项目并行建设，覆盖临床决策支持、检验质控、心理健康平台、知识库等系统。</li>
-        <li>技术栈涵盖 Java 全栈、Oracle/MySQL、Elasticsearch/IK、Redis，适配 openEuler / 麒麟信创环境。</li>
+        <li>毕业后加入公司，负责医疗信息化项目从需求对接、开发、部署到验收与回款的全流程交付。</li>
+        <li>借助 AI 工具完成代码编写、调试与问题定位，提升多项目并行的交付效率。</li>
+        <li>对接医院信息科与临床科室，推动多院区系统的落地、验收与回款。</li>
       </ul>
     </div>
   </section>
@@ -113,9 +99,9 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>参与 CDSS 四级 10 家、五级 1 家医院建设，覆盖合理用药、诊疗逻辑校验与六类诊断同步。</li>
-        <li>解决虚拟机 GPU 直通识别失败问题，完成 Tesla P40 / L40S / 昇腾硬件评估与虚拟化适配，保障本地大模型上线。</li>
-        <li>基于 ICD 编码、参考区间等医疗数据规则构建质控逻辑，服务临床决策场景。</li>
+        <li>参与 CDSS 四级 10 家、五级 1 家医院建设，覆盖合理用药、诊疗逻辑校验与诊断同步等场景。</li>
+        <li>配合完成本地大模型相关环境适配与部署，保障系统在医院内网环境运行。</li>
+        <li>根据临床反馈调整规则配置与数据口径，支撑验收交付。</li>
       </ul>
     </div>
     <div class="job">
@@ -134,8 +120,8 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>完成 477 项字典到人卫知识库的映射，基于 Oracle 19c 实现检验检查数据标准化与质控。</li>
-        <li>推动参考区间与项目字典口径统一，提升检验结果一致性与可比性。</li>
+        <li>完成 477 项字典到人卫知识库的映射，支撑检验检查数据标准化与质控。</li>
+        <li>配合完成参考区间与项目字典口径统一，提升检验结果一致性。</li>
       </ul>
     </div>
     <div class="job">
@@ -144,7 +130,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
         <div class="date">并行推进</div>
       </div>
       <ul>
-        <li>完成 JDK / Tomcat / ES / IK / MySQL / Redis 六组件离线部署，支撑知识库在无外网环境运行。</li>
+        <li>完成 JDK / Tomcat / ES / IK / MySQL / Redis 等组件的离线部署，支撑知识库在无外网环境运行。</li>
         <li>处理节点恢复、知识包缺失等现场问题，沉淀排障清单。</li>
       </ul>
     </div>
@@ -179,31 +165,29 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
     <div>
       <h2>技能</h2>
       <div class="skills">
-        <div><b>后端</b>Java / Spring</div>
+        <div><b>AI 工具</b>代码生成 / 调试 / 文档</div>
+        <div><b>后端</b>Java（了解 / 能落地）</div>
         <div><b>前端</b>HTML / CSS / JavaScript</div>
         <div><b>数据库</b>Oracle / MySQL</div>
-        <div><b>检索</b>Elasticsearch / IK</div>
-        <div><b>信创</b>openEuler / 麒麟</div>
-        <div><b>本地 AI</b>Ollama / qwen3 / bge-m3</div>
-        <div><b>部署</b>离线部署 / Docker</div>
-        <div><b>其他</b>Git / HTTPS / 证书</div>
+        <div><b>部署</b>离线部署 / 国产化环境</div>
+        <div><b>交付</b>验收 / 回款 / 现场支持</div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>个人项目</h2>
+    <h2>个人项目（AI 辅助完成）</h2>
     <div class="job">
       <div class="row">
-        <div><span class="org">Gomoku</span> <span class="role">人机对战五子棋 AI · Python / Pygame</span></div>
+        <div><span class="org">Gomoku</span> <span class="role">人机对战五子棋 · Python</span></div>
       </div>
-      <ul><li>将 2900+ 行单体代码重构为 gomoku_game 模块化包，AI 采用 VCF/VCT + α-β 剪枝 + Zobrist 置换表，配套 18 个测试脚本。</li></ul>
+      <ul><li>借助 AI 工具完成的练手项目，实现人机对战、计时与棋谱功能，并完成模块化整理与测试。</li></ul>
     </div>
     <div class="job">
       <div class="row">
-        <div><span class="org">mermaid_output</span> <span class="role">Mermaid 转图片工具 · Python / Tkinter / Playwright</span></div>
+        <div><span class="org">mermaid_output</span> <span class="role">Mermaid 转图片工具 · Python</span></div>
       </div>
-      <ul><li>基于 Playwright + Chromium 的流程图转图片工具，支持 GUI 编辑、依赖自检与跨平台导出。</li></ul>
+      <ul><li>借助 AI 工具完成的小工具，支持 GUI 编辑与图片导出，用于日常文档配图。</li></ul>
     </div>
   </section>
 
@@ -216,7 +200,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:30px;paddi
     </p>
   </section>
 
-  <footer>肖刚 · Java 全栈开发工程师</footer>
+  <footer>肖刚 · AI 辅助开发工程师 · 医疗信息化交付</footer>
 </div>
 </body>
 </html>
