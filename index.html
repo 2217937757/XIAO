@@ -3,146 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>肖刚 · 全栈开发 / AI 应用开发</title>
-<meta name="description" content="肖刚的个人主页：全栈开发与 AI 应用开发，独立项目、技术能力与学生时代的学习档案。">
+<title>肖刚 — 全栈开发 / AI 应用开发</title>
+<meta name="description" content="肖刚的个人主页：独立项目、技术能力与学生时代的学习档案。">
 <style>
 :root{
-  --bg:#f7f7f5; --paper:#ffffff; --ink:#101014; --ink-2:#5b5b66; --ink-3:#9a9aa5;
-  --line:#e6e6e2; --accent:#4f46e5; --accent-soft:#eef2ff; --teal:#0d9488;
-  --dark:#111118; --shadow:0 1px 2px rgba(16,16,20,.04),0 10px 34px rgba(16,16,20,.06);
-  --shadow-lg:0 24px 70px rgba(16,16,20,.12); --r:18px;
+  --paper:#f4f3ef;
+  --ink:#17171a;
+  --ink-2:#4a4a4e;
+  --muted:#8a8a84;
+  --line:#d9d7d0;
+  --line-soft:#e5e3dc;
+  --accent:#8c3b2e;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+::selection{background:#dedbd2;color:var(--ink)}
+
+/* small caps label */
+.micro{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  line-height:1.5;
+}
+.serif{font-family:var(--serif)}
 
 /* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);background:rgba(247,247,245,.82);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.4px;font-size:16px;white-space:nowrap}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
-.nav-links{display:flex;gap:30px;font-size:14px;color:var(--ink-2);font-weight:600}
-.nav-links a{transition:color .2s}
-.nav-links a:hover{color:var(--accent)}
-.nav-gh{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);padding:8px 15px;border-radius:999px;font-size:13px;font-weight:650;transition:all .2s;white-space:nowrap}
-.nav-gh:hover{border-color:var(--ink);box-shadow:var(--shadow)}
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,243,239,.93);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:1080px;margin:0 auto;padding:18px 40px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand .mark{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.04em}
+.brand .name{font-size:12px;letter-spacing:.12em;color:var(--ink-2);font-weight:600}
+.nav-links{display:flex;gap:32px;align-items:baseline}
+.nav-links a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-2);padding-bottom:2px;border-bottom:1px solid transparent;transition:border-color .2s,color .2s;
+}
+.nav-links a:hover{color:var(--ink);border-color:var(--ink)}
+.nav-links .out{color:var(--accent)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 85%);pointer-events:none}
-.hero::after{content:"";position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.45),transparent 65%);top:-380px;right:-160px;pointer-events:none}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:100px 0 96px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:1.4px;color:#c7d2fe;background:rgba(79,70,229,.16);border:1px solid rgba(129,140,248,.28);padding:7px 14px;border-radius:999px;text-transform:uppercase}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#818cf8;box-shadow:0 0 0 4px rgba(129,140,248,.18)}
-h1{font-size:clamp(42px,5.6vw,68px);line-height:1.1;letter-spacing:-2.8px;font-weight:850;margin:26px 0 22px}
-h1 .grad{background:linear-gradient(110deg,#a5b4fc,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:17px;color:#c9c9d1;max-width:540px;line-height:1.85}
-.lead b{color:#fff;font-weight:700}
-.hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;transition:all .25s}
-.btn-primary{background:#fff;color:#101014}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,255,255,.18)}
-.btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff}
-.btn-ghost:hover{border-color:rgba(255,255,255,.55);transform:translateY(-2px)}
-.stats{display:flex;gap:38px;margin-top:46px;flex-wrap:wrap}
-.stat .num{font-size:28px;font-weight:850;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-.stat .lbl{font-size:11px;color:#9b9ba8;font-weight:650;letter-spacing:.7px;text-transform:uppercase;margin-top:1px}
-/* code window */
-.codewin{background:#181820;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.cw-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
-.cw-bar .d{width:10px;height:10px;border-radius:50%}
-.cw-bar .r{background:#fb7185}.cw-bar .y{background:#fbbf24}.cw-bar .g{background:#34d399}
-.cw-file{margin-left:10px;font-size:11px;color:#8b8b99;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.cw-code{padding:22px 24px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.9;color:#e7e7ee;overflow-x:auto}
-.cw-code .cm{color:#6b7280}.cw-code .kw{color:#c4b5fd}.cw-code .pr{color:#7dd3fc}.cw-code .st{color:#6ee7b7}.cw-code .fn{color:#fcd34d}
-.cw-chips{display:flex;gap:7px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid rgba(255,255,255,.08)}
-.cw-chips span{font-size:11px;font-weight:600;color:#b8b8c4;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:4px 10px;border-radius:7px}
+.hero{padding:104px 0 74px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.6fr .7fr;gap:80px;align-items:start}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,7vw,88px);
+  line-height:1.24;
+  letter-spacing:-.04em;
+  font-weight:600;
+  margin:30px 0 32px;
+}
+.hero h1 .quiet{color:var(--muted)}
+.hero h1 .mark{color:var(--accent);font-style:italic}
+.hero .intro{
+  font-size:16px;color:var(--ink-2);max-width:560px;line-height:1.95;
+}
+.hero .intro strong{font-weight:650;color:var(--ink)}
+.actions{margin-top:42px;display:flex;gap:28px;align-items:baseline}
+.actions a{
+  font-size:13px;font-weight:650;letter-spacing:.03em;
+  border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .2s,border-color .2s;
+}
+.actions a:nth-child(2){color:var(--ink-2);border-color:var(--line)}
+.actions a:hover{color:var(--accent);border-color:var(--accent)}
 
-/* ---------- section base ---------- */
-section{padding:86px 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
-.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase}
-.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.6px;font-weight:830;line-height:1.18;margin-top:10px}
-.sec-desc{color:var(--ink-2);font-size:15px;max-width:440px;line-height:1.8}
+/* index column */
+.idx{border-top:1px solid var(--ink);padding-top:16px}
+.idx .micro{color:var(--ink)}
+.idx ol{list-style:none;margin-top:18px}
+.idx li{
+  display:flex;gap:14px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid var(--line-soft);
+}
+.idx li span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.idx li a{font-size:13px;color:var(--ink-2);transition:color .2s}
+.idx li a:hover{color:var(--accent)}
+.hero-foot{
+  margin-top:76px;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
 
-/* ---------- capability ---------- */
-.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cap{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);transition:all .35s}
-.cap:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#d5d5d0}
-.cap .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:18px}
-.cap:nth-child(2) .ic,.cap:nth-child(5) .ic{background:#ecfdf5;color:var(--teal)}
-.cap:nth-child(3) .ic,.cap:nth-child(6) .ic{background:#fff7ed;color:#ea580c}
-.cap h3{font-size:17px;font-weight:760;letter-spacing:-.3px;margin-bottom:7px}
-.cap p{font-size:13.5px;color:var(--ink-2);line-height:1.7;min-height:46px}
-.cap .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
-.cap .stack span{font-size:11px;font-weight:650;color:var(--ink-2);background:#f5f5f3;border:1px solid #ecece8;padding:3px 9px;border-radius:6px}
+/* ---------- section frame ---------- */
+section{padding:92px 0;border-bottom:1px solid var(--line)}
+.sec-top{display:grid;grid-template-columns:150px 1fr;gap:40px;margin-bottom:56px}
+.sec-top .label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+.sec-top h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.3}
+.sec-top .lede{font-size:14px;color:var(--ink-2);max-width:520px;margin-top:14px;line-height:1.9}
 
-/* ---------- projects ---------- */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.proj{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 24px;box-shadow:var(--shadow);transition:all .35s;overflow:hidden;display:flex;flex-direction:column;min-height:250px}
-.proj::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--teal));opacity:.85}
-.proj:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:#d5d5d0}
-.proj .top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
-.proj .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:#f5f5f3;color:var(--ink);border:1px solid #ecece8}
-.proj .no{font-size:12px;font-weight:800;color:#c8c8c2;font-variant-numeric:tabular-nums;letter-spacing:1px}
-.proj h3{font-size:19px;font-weight:780;letter-spacing:-.4px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.proj h3 .go{font-size:14px;color:var(--ink-3);transition:transform .2s,color .2s}
-.proj:hover h3 .go{transform:translateX(4px);color:var(--accent)}
-.proj p{font-size:13.5px;color:var(--ink-2);line-height:1.75;flex:1}
-.proj .metric{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:4px 10px;border-radius:6px;margin:14px 0 12px;align-self:flex-start}
-.proj:nth-child(2n) .metric{background:#ecfdf5;color:var(--teal)}
-.proj .tags{display:flex;gap:6px;flex-wrap:wrap}
-.proj .tags span{font-size:11px;font-weight:650;color:var(--ink-3);background:#f7f7f5;border:1px solid #ededE9;padding:3px 8px;border-radius:6px}
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:80px}
+.about-lead{font-family:var(--serif);font-size:24px;line-height:1.75;letter-spacing:-.02em}
+.about-text p{font-size:14px;color:var(--ink-2);line-height:1.95;margin-bottom:16px}
+.facts{margin-top:52px;border-top:1px solid var(--ink)}
+.facts .fact{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.facts dd{font-size:14px;color:var(--ink)}
+
+/* ---------- rows (capabilities) ---------- */
+.rows{border-top:1px solid var(--ink)}
+.row{
+  display:grid;grid-template-columns:56px 220px 1fr 240px;gap:28px;align-items:baseline;
+  padding:26px 0;border-bottom:1px solid var(--line);
+}
+.row .num{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.row h3{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.row p{font-size:13.5px;color:var(--ink-2);line-height:1.85}
+.row .meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.9}
+
+/* ---------- work list ---------- */
+.work-list{border-top:1px solid var(--ink)}
+.work{
+  display:grid;grid-template-columns:64px 1fr 210px 30px;gap:24px;align-items:baseline;
+  padding:32px 0;border-bottom:1px solid var(--line);
+  transition:padding-left .25s ease;
+}
+.work:hover{padding-left:12px}
+.work .wnum{font-family:var(--serif);font-size:30px;color:#c2bfb6;line-height:1;letter-spacing:-.04em;transition:color .25s}
+.work:hover .wnum{color:var(--accent)}
+.work .wmain h3{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.4}
+.work .wmain p{font-size:13.5px;color:var(--ink-2);margin-top:10px;max-width:600px;line-height:1.85}
+.work .wmeta{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:2}
+.work .arrow{font-size:15px;color:var(--muted);text-align:right;transition:color .2s,transform .2s}
+.work:hover .arrow{color:var(--accent);transform:translate(2px,-2px)}
 
 /* ---------- archive ---------- */
-.archive-band{background:#efefec;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.arch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.arch-head .kicker{color:var(--ink-2)}
-.arch-head .kicker::before{background:var(--ink-3)}
-.arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.arch{display:block;background:rgba(255,255,255,.62);border:1px solid #e2e2dd;border-radius:14px;padding:16px;transition:all .25s}
-.arch:hover{background:#fff;border-color:#cfcfc8;transform:translateY(-3px);box-shadow:var(--shadow)}
-.arch .a-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.arch .a-tag{font-size:10px;font-weight:750;color:var(--ink-3);background:#e6e6e1;padding:3px 8px;border-radius:5px;letter-spacing:.3px}
-.arch .a-arrow{font-size:13px;color:var(--ink-3)}
-.arch h4{font-size:14px;font-weight:730;letter-spacing:-.2px;margin-bottom:4px}
-.arch p{font-size:12px;color:var(--ink-2);line-height:1.55}
-.arch-note{margin-top:20px;font-size:13px;color:var(--ink-2);line-height:1.8;max-width:760px}
-.arch-note code{background:#e4e4df;padding:2px 7px;border-radius:5px;font-size:12px}
-.arch-note a{font-weight:700;color:var(--ink);border-bottom:1px solid var(--ink-3)}
+.archive{background:#eceae3}
+.archive .sec-top{margin-bottom:40px}
+.archive .arch-grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px;border-top:1px solid var(--line)}
+.arch{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:13px 0;border-bottom:1px solid var(--line-soft);
+}
+.arch .at{font-size:13px;color:var(--ink-2);transition:color .2s}
+.arch:hover .at{color:var(--accent)}
+.arch .ay{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.arch-foot{margin-top:34px;font-size:12.5px;color:var(--ink-2);line-height:1.9}
+.arch-foot a{border-bottom:1px solid var(--muted)}
+.arch-foot a:hover{color:var(--accent);border-color:var(--accent)}
+.arch-foot code{font-family:var(--mono);font-size:11px;background:#dfdcd4;padding:2px 5px}
 
 /* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:40px 0 44px;background:var(--bg)}
-.foot-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.foot-in .logo{color:var(--ink)}
-.foot-meta{font-size:13px;color:var(--ink-3);line-height:1.9}
-.foot-meta a{color:var(--ink-2);border-bottom:1px solid var(--line)}
-.foot-links{display:flex;gap:18px;font-size:13px;color:var(--ink-2);font-weight:600}
+footer{padding:44px 0 56px}
+.foot-in{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.foot-in .brand .mark{font-size:19px}
+.foot-note{font-size:12px;color:var(--muted);line-height:1.9}
+.foot-links{display:flex;gap:24px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .foot-links a:hover{color:var(--accent)}
 
-/* ---------- reveal ---------- */
-.rv{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-@media(max-width:920px){
-  .hero-in{grid-template-columns:1fr;gap:44px;padding:76px 0 72px}
-  .codewin{max-width:620px}
-  .cap-grid,.proj-grid{grid-template-columns:repeat(2,1fr)}
-  .arch-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){
+  .wrap{padding:0 26px}
+  .nav-in{padding:16px 26px}
+  .hero{padding:72px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .sec-top{grid-template-columns:1fr;gap:14px;margin-bottom:40px}
+  .sec-top .label{padding-top:0}
+  .row{grid-template-columns:40px 1fr;gap:10px 18px}
+  .row .meta{grid-column:2;text-align:left}
+  .work{grid-template-columns:44px 1fr 22px;gap:16px}
+  .work .wmeta{grid-column:2;text-align:left;margin-top:8px}
+  .work .arrow{grid-column:3;grid-row:1}
+  .archive .arch-grid{grid-template-columns:1fr}
+  .facts .fact{grid-template-columns:110px 1fr;gap:20px}
 }
-@media(max-width:600px){
-  .nav-links{display:none}
-  .cap-grid,.proj-grid,.arch-grid{grid-template-columns:1fr}
-  h1{letter-spacing:-1.8px}
-  .stats{gap:24px}
-  .cw-code{font-size:11.5px;padding:16px}
+@media(max-width:520px){
+  .nav-links{gap:18px}
+  .nav-links a:nth-child(2){display:none}
+  .hero h1{font-size:44px}
+  .actions{gap:20px}
+  .hero-foot{margin-top:52px}
+  section{padding:68px 0}
+  .work .wnum{font-size:24px}
+  .work .wmain h3{font-size:20px}
 }
 </style>
 </head>
@@ -150,188 +205,204 @@ footer{border-top:1px solid var(--line);padding:40px 0 44px;background:var(--bg)
 
 <nav>
   <div class="nav-in">
-    <div class="logo"><i>X</i> 肖刚 · XIAO GANG</div>
-    <div class="nav-links"><a href="#skills">能力</a><a href="#projects">独立项目</a><a href="#archive">学生时代</a></div>
-    <a class="nav-gh" href="https://github.com/2217937757" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="brand"><span class="mark">肖刚.</span><span class="name">XIAO GANG</span></div>
+    <div class="nav-links">
+      <a href="#about">关于</a>
+      <a href="#skills">能力</a>
+      <a href="#work">项目</a>
+      <a href="#archive">旧作</a>
+      <a class="out" href="https://github.com/2217937757" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap hero-in">
+  <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span> Full-stack · AI Application Developer</span>
-      <h1>把想法，做成<br><span class="grad">能跑起来的东西</span></h1>
-      <p class="lead">全栈开发 / AI 应用开发。从需求理解、功能实现，到联调排障与部署交付，习惯借助 AI 工具把想法快速变成<b>可运行、可验证</b>的软件。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">看独立项目 <span>↓</span></a>
-        <a class="btn btn-ghost" href="#skills">了解能力</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="num" id="s1">0</div><div class="lbl">独立项目</div></div>
-        <div class="stat"><div class="num" id="s2">0</div><div class="lbl">开始写代码年份</div></div>
-        <div class="stat"><div class="num" id="s3">0</div><div class="lbl">技术方向</div></div>
+      <p class="micro">Portfolio — 2026</p>
+      <h1>把问题，做成<br><span class="mark">能用的东西。</span></h1>
+      <p class="intro">
+        我是肖刚，做全栈开发和 AI 应用。日常做的事很具体：<strong>写后端接口、搭交互页面、接本地大模型，再把整套东西部署到内网跑起来。</strong>
+        我喜欢那种从零到可用的过程——不是写一个演示，而是让别人真的能打开、能操作、能交付。
+      </p>
+      <div class="actions">
+        <a href="#work">看独立项目 ↓</a>
+        <a href="#about">多了解一点</a>
       </div>
     </div>
-    <div class="codewin" aria-hidden="true">
-      <div class="cw-bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="cw-file">about-me.ts</span></div>
-      <pre class="cw-code"><span class="cm">// 把想法变成可运行的东西</span>
-<span class="kw">const</span> <span class="va">me</span> = {
-  <span class="pr">role</span>: <span class="st">"Full-stack / AI"</span>,
-  <span class="pr">stack</span>: [<span class="st">"Java"</span>, <span class="st">"Python"</span>, <span class="st">"Ollama"</span>],
-  <span class="pr">focus</span>: [<span class="st">"Web"</span>, <span class="st">"Tools"</span>, <span class="st">"Algorithms"</span>],
-  <span class="pr">ship</span>: <span class="kw">async</span> () =&gt; <span class="fn">deploy</span>()
-}</pre>
-      <div class="cw-chips"><span>Playwright</span><span>Skulpt</span><span>Pygame</span><span>Tkinter</span><span>Docker</span></div>
-    </div>
+    <aside class="idx">
+      <p class="micro">目录 / Index</p>
+      <ol>
+        <li><span>01</span><a href="#about">关于</a></li>
+        <li><span>02</span><a href="#skills">能力</a></li>
+        <li><span>03</span><a href="#work">独立项目</a></li>
+        <li><span>04</span><a href="#archive">学生时代</a></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="wrap hero-foot">
+    <span class="micro">6 个独立项目</span>
+    <span class="micro">2020 年开始写前端</span>
+    <span class="micro">现居长沙</span>
   </div>
 </header>
 
-<section id="skills" class="wrap">
-  <div class="sec-head">
-    <div><div class="kicker">What I Do</div><h2>我能做什么</h2></div>
-    <p class="sec-desc">不以岗位定义自己，而是以「能把一件事完整做完」为标准：从后端接口到交互界面，从算法实现到离线交付。</p>
-  </div>
-  <div class="cap-grid">
-    <div class="cap rv">
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
-      <h3>AI 应用集成</h3>
-      <p>本地大模型接入与知识库检索，能把模型能力落到具体业务流程里，而不是停留在 Demo。</p>
-      <div class="stack"><span>Ollama</span><span>qwen3</span><span>bge-m3</span><span>向量召回</span></div>
-    </div>
-    <div class="cap rv">
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></div>
-      <h3>后端开发</h3>
-      <p>业务建模、接口设计与数据落地，熟悉关系型数据库与缓存，能独立撑起一个系统的服务端。</p>
-      <div class="stack"><span>Java</span><span>Spring</span><span>Oracle / MySQL</span><span>Redis</span></div>
-    </div>
-    <div class="cap rv">
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.01M9 5.5h.01"/><path d="m8 14 2 2-2 2M13 18h4"/></svg></div>
-      <h3>前端与交互</h3>
-      <p>原生 HTML / CSS / JavaScript 到 Canvas 可视化，注重交互手感、细节反馈与响应式体验。</p>
-      <div class="stack"><span>HTML / CSS</span><span>JavaScript</span><span>Canvas</span><span>jQuery</span></div>
-    </div>
-    <div class="cap rv">
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div>
-      <h3>桌面工具与自动化</h3>
-      <p>用 Python 做 GUI 工具、浏览器自动化与扩展开发，把重复劳动沉淀成可复用的效率工具。</p>
-      <div class="stack"><span>Python</span><span>Tkinter</span><span>Playwright</span><span>Chrome MV3</span></div>
-    </div>
-    <div class="cap rv">
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div>
-      <h3>数据与算法</h3>
-      <p>大规模数据映射、清洗与校验；游戏 AI 搜索、谜题生成与唯一解验证，兼顾正确性与性能。</p>
-      <div class="stack"><span>数据映射</span><span>α-β 搜索</span><span>种子生成</span><span>Skulpt 判分</span></div>
-    </div>
-    <div class="cap rv">
-      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></div>
-      <h3>部署与交付</h3>
-      <p>内网离线环境部署、脚本化安装与打包分发，能把开发环境里的成果稳定送到使用者手上。</p>
-      <div class="stack"><span>Docker</span><span>离线部署</span><span>PyInstaller</span><span>GitHub Pages</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
+<section id="about">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="kicker">Selected Projects</div><h2>独立项目</h2></div>
-      <p class="sec-desc">这些是我自己立项、自己设计、自己做完并发布的东西——从算法、架构到界面和交付，完整闭环。</p>
+    <div class="sec-top">
+      <div class="label">01 / 关于</div>
+      <div>
+        <h2>写代码的人，也做工具。</h2>
+        <p class="lede">从课堂作业走到工程实践，关心的是同一件事：把脑子里的想法，变成一个别人真的能用的东西。</p>
+      </div>
     </div>
-    <div class="proj-grid">
-      <a class="proj rv" href="https://github.com/2217937757/Gomoku" target="_blank" rel="noopener">
-        <div class="top"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></div><span class="no">01</span></div>
-        <h3>Gomoku · 五子棋 AI <span class="go">↗</span></h3>
-        <p>人机对战五子棋。AI 结合评分系统与 VCF/VCT 威胁搜索、α-β 剪枝和置换表；后台线程计算不卡顿，支持计时、悔棋、棋谱自动保存。</p>
-        <span class="metric">模块化重构 · 18 个测试脚本</span>
-        <div class="tags"><span>Python</span><span>Pygame</span><span>算法</span></div>
+    <div class="about-grid">
+      <p class="about-lead">
+        做过医疗信息化系统，也在下班后给自己写工具：<br>
+        一个会下五子棋的 AI、一个离线题库、一个把流程图变成图片的桌面小程序。
+      </p>
+      <div class="about-text">
+        <p>工作里，我接触的是真实业务：多家医院的系统迭代、字典语义映射、本地大模型在离线环境的部署。这些经历让我习惯从需求一路做到上线——包括联调、排错和写部署文档。</p>
+        <p>工作之外，我更喜欢自己立项：选题、设计、实现、测试、发布，全部自己来。下面列出的项目都是这样完成的，它们不庞大，但每一个都真的能打开、能运行。</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>方向</dt><dd>全栈开发 / AI 应用开发</dd></div>
+      <div class="fact"><dt>常用</dt><dd>Java · Python · JavaScript · SQL</dd></div>
+      <div class="fact"><dt>关注</dt><dd>本地大模型 · 离线部署 · 桌面工具 · 算法实现</dd></div>
+      <div class="fact"><dt>坐标</dt><dd>长沙 · github.com/2217937757</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-top">
+      <div class="label">02 / 能力</div>
+      <div>
+        <h2>会做的事情</h2>
+        <p class="lede">不按岗位拆分，按"能交付什么"来列。</p>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <span class="num">01</span><h3>AI 应用集成</h3>
+        <p>把本地大模型接进业务流程：语义映射、知识库检索、向量召回，做成能用的功能而不是演示。</p>
+        <span class="meta">Ollama · qwen3 · bge-m3</span>
+      </div>
+      <div class="row">
+        <span class="num">02</span><h3>后端开发</h3>
+        <p>业务建模、接口设计和数据落地；熟悉关系型数据库，能独立支撑一个系统的服务端。</p>
+        <span class="meta">Java · Spring · Oracle / MySQL</span>
+      </div>
+      <div class="row">
+        <span class="num">03</span><h3>前端与交互</h3>
+        <p>从原生 HTML / CSS / JavaScript 到 Canvas 动画，在意交互手感和细节反馈。</p>
+        <span class="meta">JavaScript · Canvas · jQuery</span>
+      </div>
+      <div class="row">
+        <span class="num">04</span><h3>桌面工具</h3>
+        <p>用 Python 做 GUI 工具、浏览器自动化和扩展，把重复劳动沉淀成可以反复用的东西。</p>
+        <span class="meta">Tkinter · Playwright · Chrome MV3</span>
+      </div>
+      <div class="row">
+        <span class="num">05</span><h3>数据与算法</h3>
+        <p>大规模数据对齐与校验；游戏 AI 搜索、谜题生成与唯一解验证，兼顾正确性和性能。</p>
+        <span class="meta">α-β 搜索 · Skulpt · 种子生成</span>
+      </div>
+      <div class="row">
+        <span class="num">06</span><h3>部署与交付</h3>
+        <p>内网离线环境部署、脚本化安装与打包分发，把开发环境里的成果稳定送到使用者手上。</p>
+        <span class="meta">Docker · PyInstaller · 离线部署</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-top">
+      <div class="label">03 / 项目</div>
+      <div>
+        <h2>独立项目</h2>
+        <p class="lede">自己立项、自己做完、自己发布。从算法到界面，完整走一遍。</p>
+      </div>
+    </div>
+    <div class="work-list">
+      <a class="work" href="https://github.com/2217937757/Gomoku" target="_blank" rel="noopener">
+        <span class="wnum">01</span>
+        <div class="wmain"><h3>Gomoku · 五子棋 AI</h3><p>人机对战五子棋。评分系统结合 VCF/VCT 威胁搜索与 α-β 剪枝，后台线程计算不卡界面；支持计时、悔棋、棋谱自动保存，并把单体代码重构成模块结构，配了 18 个测试脚本。</p></div>
+        <span class="wmeta">Python / Pygame<br>算法 · 模块化</span>
+        <span class="arrow">↗</span>
       </a>
-      <a class="proj rv" href="https://github.com/2217937757/python-academic-practice" target="_blank" rel="noopener">
-        <div class="top"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M10 8h6M10 12h4"/></svg></div><span class="no">02</span></div>
-        <h3>学测通关 · 练习平台 <span class="go">↗</span></h3>
-        <p>覆盖全部题型的静态练习站，代码题由 Skulpt 在浏览器内真实运行判分；同时打包成完全离线的 Android APK，数据本机持久化、可导入导出。</p>
-        <span class="metric">2148 题 · Web + APK 双端</span>
-        <div class="tags"><span>JavaScript</span><span>Skulpt</span><span>Android</span></div>
+      <a class="work" href="https://github.com/2217937757/python-academic-practice" target="_blank" rel="noopener">
+        <span class="wnum">02</span>
+        <div class="wmain"><h3>学测通关 · 练习平台</h3><p>面向江苏信息技术学测的全题型练习站，2148 道题。代码题由 Skulpt 在浏览器里真实运行判分，150 道预期输出逐题校验过；同时打包成完全离线的 Android APK，进度和错题本机保存、可导入导出。</p></div>
+        <span class="wmeta">JavaScript / Skulpt<br>Web + APK</span>
+        <span class="arrow">↗</span>
       </a>
-      <a class="proj rv" href="https://github.com/2217937757/mermaid_output" target="_blank" rel="noopener">
-        <div class="top"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16V8l4 4 4-4v8"/></svg></div><span class="no">03</span></div>
-        <h3>Mermaid 转图片工具 <span class="go">↗</span></h3>
-        <p>桌面 GUI 工具：输入 Mermaid 代码即可渲染导出图片。内置依赖自检与自动安装，支持自定义文件名、日志输出和跨平台运行。</p>
-        <span class="metric">GUI + Playwright + Chromium</span>
-        <div class="tags"><span>Python</span><span>Tkinter</span><span>Playwright</span></div>
+      <a class="work" href="https://github.com/2217937757/mermaid_output" target="_blank" rel="noopener">
+        <span class="wnum">03</span>
+        <div class="wmain"><h3>Mermaid 转图片工具</h3><p>一个桌面小程序：输入 Mermaid 代码，点一下就导出图片。内置依赖自检和自动安装，支持自定义文件名、日志输出，Windows / Linux / macOS 都能跑。</p></div>
+        <span class="wmeta">Python / Tkinter<br>Playwright</span>
+        <span class="arrow">↗</span>
       </a>
-      <a class="proj rv" href="https://github.com/2217937757/hashi-puzzle" target="_blank" rel="noopener">
-        <div class="top"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10M7 18h10M5 8v8M19 8v8"/></svg></div><span class="no">04</span></div>
-        <h3>架桥谜题 · Hashi <span class="go">↗</span></h3>
-        <p>单文件、离线可玩的架桥谜题。按种子生成且保证唯一解，实现提示、检查、撤销/重做、计时、星级评分与每日挑战。</p>
-        <span class="metric">种子生成 · 唯一解校验</span>
-        <div class="tags"><span>HTML / CSS / JS</span><span>算法</span><span>离线</span></div>
+      <a class="work" href="https://github.com/2217937757/hashi-puzzle" target="_blank" rel="noopener">
+        <span class="wnum">04</span>
+        <div class="wmain"><h3>架桥谜题 · Hashi</h3><p>单文件、离线可玩的架桥谜题。按种子生成并保证唯一解，实现了提示、检查、撤销/重做、计时、星级评分和每日挑战。</p></div>
+        <span class="wmeta">HTML / CSS / JS<br>离线 · 算法</span>
+        <span class="arrow">↗</span>
       </a>
-      <a class="proj rv" href="https://github.com/2217937757/doubao_stat_plugin" target="_blank" rel="noopener">
-        <div class="top"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 9v11"/><path d="M8 6.5h.01M11 6.5h.01"/></svg></div><span class="no">05</span></div>
-        <h3>豆包使用统计扩展 <span class="go">↗</span></h3>
-        <p>Chrome MV3 浏览器扩展，统计发送次数、会话与活跃时长，并渲染 GitHub 风格活跃热力图。只存本地、不上传任何提问内容。</p>
-        <span class="metric">隐私优先 · 本地存储</span>
-        <div class="tags"><span>Chrome Extension</span><span>JavaScript</span></div>
+      <a class="work" href="https://github.com/2217937757/doubao_stat_plugin" target="_blank" rel="noopener">
+        <span class="wnum">05</span>
+        <div class="wmain"><h3>豆包使用统计扩展</h3><p>Chrome MV3 扩展，统计发送次数、会话和活跃时长，画出 GitHub 风格的活跃日历。只存本地，不记录也不上传任何提问内容。</p></div>
+        <span class="wmeta">Chrome Extension<br>JavaScript</span>
+        <span class="arrow">↗</span>
       </a>
-      <a class="proj rv" href="https://github.com/2217937757/Minesweeper" target="_blank" rel="noopener">
-        <div class="top"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></div><span class="no">06</span></div>
-        <h3>经典扫雷 <span class="go">↗</span></h3>
-        <p>Windows 7 风格扫雷，BFS 展开空白区、首次点击安全、数字快速开格与爆炸动画；按包组织，可安装为命令行工具。</p>
-        <span class="metric">BFS · 动画 · 可安装包</span>
-        <div class="tags"><span>Python</span><span>Tkinter</span><span>BFS</span></div>
+      <a class="work" href="https://github.com/2217937757/Minesweeper" target="_blank" rel="noopener">
+        <span class="wnum">06</span>
+        <div class="wmain"><h3>经典扫雷</h3><p>Windows 7 风格的扫雷。BFS 展开空白区、首次点击安全、数字快速开格和爆炸动画；按包组织，可安装成命令行工具。</p></div>
+        <span class="wmeta">Python / Tkinter<br>BFS · 动画</span>
+        <span class="arrow">↗</span>
       </a>
     </div>
   </div>
 </section>
 
-<div class="archive-band">
-  <section id="archive" class="wrap">
-    <div class="arch-head">
+<section id="archive" class="archive">
+  <div class="wrap">
+    <div class="sec-top">
+      <div class="label">04 / 旧作</div>
       <div>
-        <div class="kicker">Early Work · 2020—2023</div>
-        <h2>学生时代的学习档案</h2>
+        <h2>学生时代</h2>
+        <p class="lede">2020—2023 年的课堂作业和练手页面。它们不精致，但记录了起点——放在这里，方便和现在的作品对照。</p>
       </div>
-      <p class="sec-desc">下面这些是当年学习 HTML / CSS / JavaScript 时的课堂作业与练手页面。它们不精致，但记录了起点——保留原样，也方便和现在的作品对照。</p>
     </div>
     <div class="arch-grid">
-      <a class="arch rv" href="123123/桃饱/index.html"><div class="a-top"><span class="a-tag">电商</span><span class="a-arrow">↗</span></div><h4>桃饱网</h4><p>仿电商首页：筛选、商品卡片、搜索与购物车结算。</p></a>
-      <a class="arch rv" href="123123/jq品优购/jq品优购/index.html"><div class="a-top"><span class="a-tag">购物车</span><span class="a-arrow">↗</span></div><h4>品优购购物车</h4><p>全选、增减、删除与实时合计的 jQuery 作业。</p></a>
-      <a class="arch rv" href="123123/支付/index.html"><div class="a-top"><span class="a-tag">支付</span><span class="a-arrow">↗</span></div><h4>支付页面</h4><p>收银台：金额输入、支付方式、订单摘要与成功提示。</p></a>
-      <a class="arch rv" href="123123/剪刀石头布/index.html"><div class="a-top"><span class="a-tag">游戏</span><span class="a-arrow">↗</span></div><h4>剪刀石头布</h4><p>出招动画、胜负平计分、连胜统计与一键重置。</p></a>
-      <a class="arch rv" href="123123/无限弹窗/index.html"><div class="a-top"><span class="a-tag">实验</span><span class="a-arrow">↗</span></div><h4>无限弹窗</h4><p>把当年最烦人的 alert 循环变成可控的演示。</p></a>
-      <a class="arch rv" href="123123/选人/index.html"><div class="a-top"><span class="a-tag">工具</span><span class="a-arrow">↗</span></div><h4>随机选人 / 选题</h4><p>课堂点名与抽题助手，带滚动抽取动画。</p></a>
-      <a class="arch rv" href="123123/canvas/index.html"><div class="a-top"><span class="a-tag">课程作业</span><span class="a-arrow">↗</span></div><h4>Canvas 作业目录</h4><p>按周整理的 Canvas / HTML 练习，14 周的记录。</p></a>
-      <a class="arch rv" href="https://github.com/2217937757/LibraryWeb" target="_blank" rel="noopener"><div class="a-top"><span class="a-tag">课程设计</span><span class="a-arrow">↗</span></div><h4>图书管理系统</h4><p>JSP + JDBC + MySQL 的课设项目，完整 CRUD 流程。</p></a>
+      <a class="arch" href="123123/桃饱/index.html"><span class="at">桃饱网 · 仿电商首页</span><span class="ay">↗</span></a>
+      <a class="arch" href="123123/jq品优购/jq品优购/index.html"><span class="at">品优购购物车 · jQuery</span><span class="ay">↗</span></a>
+      <a class="arch" href="123123/支付/index.html"><span class="at">支付页面 · 收银台</span><span class="ay">↗</span></a>
+      <a class="arch" href="123123/剪刀石头布/index.html"><span class="at">剪刀石头布 · 猜拳游戏</span><span class="ay">↗</span></a>
+      <a class="arch" href="123123/无限弹窗/index.html"><span class="at">无限弹窗 · DOM 实验</span><span class="ay">↗</span></a>
+      <a class="arch" href="123123/选人/index.html"><span class="at">随机选人 / 选题</span><span class="ay">↗</span></a>
+      <a class="arch" href="123123/canvas/index.html"><span class="at">Canvas 课程作业目录</span><span class="ay">↗</span></a>
+      <a class="arch" href="https://github.com/2217937757/LibraryWeb" target="_blank" rel="noopener"><span class="at">图书管理系统 · 课程设计</span><span class="ay">↗</span></a>
     </div>
-    <p class="arch-note">完整的 <code>123123/</code> 目录保留了 766+ 个原始文件，每个现代化页面内仍可切换回旧版对照。想看更早的主页，可以打开 <a href="00index.html">旧版彩蛋主页</a>。</p>
-  </section>
-</div>
+    <p class="arch-foot">完整的 <code>123123/</code> 目录保留了 766+ 个原始文件，每个页面内仍可切换回旧版对照。更早的主页在 <a href="00index.html">这里</a>。</p>
+  </div>
+</section>
 
 <footer>
   <div class="wrap foot-in">
-    <div>
-      <div class="logo"><i>X</i> 肖刚 · XIAO GANG</div>
-      <div class="foot-meta">湖北汽车工业学院 · 现居长沙<br>全栈开发 / AI 应用开发</div>
-    </div>
+    <div class="brand"><span class="mark">肖刚.</span><span class="name">XIAO GANG</span></div>
+    <span class="foot-note">全栈开发 / AI 应用开发 · 长沙</span>
     <div class="foot-links">
       <a href="https://github.com/2217937757" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="#projects">独立项目</a>
-      <a href="#archive">学生时代</a>
+      <a href="#work">项目</a>
+      <a href="#archive">旧作</a>
     </div>
   </div>
 </footer>
 
-<script>
-// number counters
-function count(el,to){let s=0;const step=Math.max(1,Math.ceil(to/28));const t=setInterval(()=>{s+=step;if(s>=to){s=to;clearInterval(t)}el.textContent=s},40)}
-setTimeout(()=>{
-  count(document.getElementById('s1'),6);
-  document.getElementById('s2').textContent='2020';
-  count(document.getElementById('s3'),3);
-},350);
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-</script>
 </body>
 </html>
