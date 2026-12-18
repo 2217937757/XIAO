@@ -38,19 +38,20 @@ section h2{font-size:14px;font-weight:700;letter-spacing:1px;border-bottom:1px s
 .dim:last-child{margin-bottom:0}
 .dim .t{font-weight:700;font-size:13.5px;color:var(--accent);margin-bottom:2px}
 .dim p{font-size:13px;color:#27272a;line-height:1.75}
-.education{margin-bottom:12px}
-.education .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.education .school{font-weight:700;font-size:14px}
-.education .degree{font-size:13px;color:var(--muted)}
+.education .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.education .school{font-weight:700;font-size:14.5px}
+.education .degree{font-size:13px;color:var(--muted);margin-left:10px}
 .education .date{font-size:12.5px;color:var(--muted)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .tagline{font-size:13px;color:#27272a;line-height:1.8}
 .tagline b{color:var(--ink)}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px}
-.skills div{padding:3px 0}
-.skills b{display:inline-block;min-width:92px;color:var(--muted);font-weight:500}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;font-size:13px}
+.skill-row{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.skill-row:last-child{border-bottom:none}
+.skill-row .k{color:var(--muted);font-weight:600;min-width:70px;flex-shrink:0}
+.skill-row .v{color:#27272a}
+.skill-row .v em{font-style:normal;color:var(--muted);font-size:12px}
 footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;padding-top:14px;border-top:1px solid var(--line-soft)}
-@media(max-width:700px){.page{padding:28px 22px}.two-col,.skills{grid-template-columns:1fr}}
+@media(max-width:700px){.page{padding:28px 22px}.skills{grid-template-columns:1fr}}
 @media print{body{background:#fff}.toolbar{display:none}.page{box-shadow:none;margin:0;padding:0;max-width:none}}
 </style>
 </head>
@@ -178,28 +179,25 @@ footer{text-align:center;font-size:11px;color:var(--muted);margin-top:28px;paddi
     </div>
   </section>
 
-  <section class="two-col">
-    <div>
-      <h2>教育背景</h2>
-      <div class="education">
-        <div class="row"><span class="school">湖北汽车工业学院</span><span class="date">2021.09 — 2025.06</span></div>
-        <div class="degree">计算机科学与技术 · 本科</div>
-      </div>
-      <div class="education">
-        <div class="row"><span class="school">湖北生态工程职业技术学院</span><span class="date">2019.09 — 2022.06</span></div>
-        <div class="degree">计算机应用技术 · 专科</div>
+  <section>
+    <h2>教育背景</h2>
+    <div class="education">
+      <div class="row">
+        <div><span class="school">湖北汽车工业学院</span><span class="degree">计算机科学与技术 · 本科</span></div>
+        <div class="date">2021.09 — 2025.06</div>
       </div>
     </div>
-    <div>
-      <h2>技能</h2>
-      <div class="skills">
-        <div><b>项目交付</b>多院并行 / 验收回款</div>
-        <div><b>AI 工具</b>代码生成 / 调试 / 文档</div>
-        <div><b>部署运维</b>离线部署 / 国产化环境</div>
-        <div><b>数据库</b>Oracle / MySQL</div>
-        <div><b>后端</b>Java（了解 / 能落地）</div>
-        <div><b>前端</b>HTML / CSS / JavaScript</div>
-      </div>
+  </section>
+
+  <section>
+    <h2>专业技能</h2>
+    <div class="skills">
+      <div class="skill-row"><span class="k">项目交付</span><span class="v">多院并行管理 / 验收材料 / 签字流程 / 回款跟进</span></div>
+      <div class="skill-row"><span class="k">部署运维</span><span class="v">离线部署 / 国产化环境（openEuler、麒麟）/ 升级回滚</span></div>
+      <div class="skill-row"><span class="k">AI 工具</span><span class="v">代码生成 / 调试定位 / 文档整理 <em>（辅助开发提效）</em></span></div>
+      <div class="skill-row"><span class="k">数据库</span><span class="v">Oracle / MySQL / Redis / Elasticsearch</span></div>
+      <div class="skill-row"><span class="k">开发</span><span class="v">Java <em>（了解、能落地）</em>/ HTML / CSS / JavaScript</span></div>
+      <div class="skill-row"><span class="k">其他</span><span class="v">HTTPS 证书 / 小程序审核 / 信创适配</span></div>
     </div>
   </section>
 
