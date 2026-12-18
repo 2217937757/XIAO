@@ -65,13 +65,12 @@ nav{position:sticky;top:0;z-index:60;background:rgba(241,240,234,.9);backdrop-fi
 h1{
   font-family:var(--sans);
   font-weight:700;
-  font-size:clamp(46px,7.4vw,100px);
-  line-height:1.08;
+  font-size:clamp(26px,5vw,68px);
+  line-height:1.15;
   letter-spacing:-.045em;
   margin:46px 0 0;
+  white-space:nowrap;
 }
-h1 .line{display:block;white-space:nowrap}
-h1 .ind{padding-left:clamp(0px,6vw,80px)}
 h1 .pd{color:var(--accent)}
 .hero-baseline{
   display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;
@@ -165,7 +164,6 @@ footer{padding:70px 0 46px}
 
 @media(max-width:980px){
   .wrap,.nav-in{padding:0 30px}
-  h1 .ind{padding-left:0}
   .hero-baseline{grid-template-columns:1fr 1fr;gap:28px}
   .hero-baseline .go{grid-column:1/-1}
   .work-head,.work{grid-template-columns:44px 1fr 30px}
@@ -178,7 +176,7 @@ footer{padding:70px 0 46px}
   .wrap,.nav-in{padding:0 20px}
   .nav-links{gap:16px}
   .nav-links a:nth-child(-n+3){display:none}
-  h1{font-size:clamp(30px,8.6vw,38px);letter-spacing:-.04em;margin-top:38px}
+  h1{font-size:clamp(24px,6.2vw,34px);letter-spacing:-.04em;margin-top:38px}
   .hero-top .col{gap:18px}
   .hero-top .col .micro:nth-child(2),.hero-top > .micro{display:none}
   .hero-baseline{grid-template-columns:1fr}
@@ -219,10 +217,7 @@ footer{padding:70px 0 46px}
       <span class="micro">长沙 · Changsha, CN</span>
     </div>
 
-    <h1>
-      <span class="line">把想法，</span>
-      <span class="line ind">做成能跑起来的东西<span class="pd">.</span></span>
-    </h1>
+    <h1>把想法，做成能跑起来的东西<span class="pd">.</span></h1>
 
     <div class="hero-baseline">
       <div class="role">肖刚<br>全栈开发 / AI 应用开发<br>1999 · 湖北汽车工业学院</div>
@@ -293,7 +288,7 @@ footer{padding:70px 0 46px}
     <div class="sec-head">
       <div class="idx">02 / 关于</div>
       <div>
-        <h2>写代码的人<br>也做工具。</h2>
+        <h2>写代码的人，也做工具。</h2>
       </div>
     </div>
     <div class="about">
@@ -357,7 +352,7 @@ footer{padding:70px 0 46px}
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-big">一起做点<br>能跑的东西<span class="pd">.</span></div>
+      <div class="foot-big">一起做点能跑的东西<span class="pd">.</span></div>
       <div class="foot-contact">
         <a href="https://github.com/2217937757" target="_blank" rel="noopener">github.com/2217937757 ↗</a>
         <a href="mailto:2217937757@qq.com">2217937757@qq.com</a>
