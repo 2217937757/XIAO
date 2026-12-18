@@ -1,59 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>剪刀石头布</title>
-    <!--版本更新失效js代码 <script src="js/index.js"></script> -->
-    <link rel="stylesheet" href="css/index.css">
-    <script src="https://2217937757.github.io/XIAO/js/jq.min.js"></script>
-    <script src="js/jqery.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>剪刀石头布 · modern</title>
+<style>
+:root{--p:#6366f1;--c:#06b6d4;--txt:#e8edff;--muted:#9aa6c7;--card:rgba(255,255,255,.06);--brd:rgba(255,255,255,.13)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{font-family:"Inter","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--txt);
+background:radial-gradient(900px 600px at 8% -8%,rgba(99,102,241,.38),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(6,182,212,.3),transparent 60%),linear-gradient(165deg,#0b1020,#111a36 50%,#0a1020);
+background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:24px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.brand{font-size:14px;font-weight:700;letter-spacing:2px;color:var(--muted)}
+.nav-actions{display:flex;gap:10px;flex-wrap:wrap}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);transition:.22s}
+.nav-btn:hover{background:rgba(99,102,241,.3);border-color:rgba(99,102,241,.65);transform:translateY(-2px)}
+.nav-btn.old{background:linear-gradient(135deg,rgba(99,102,241,.3),rgba(6,182,212,.25));border-color:rgba(6,182,212,.45)}
+.hero{text-align:center;margin:6px 0 26px}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0 0 8px;font-weight:800;letter-spacing:2px;background:linear-gradient(135deg,#fff 5%,#a5b4fc 50%,#67e8f9 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:24px;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:24px}
+.fighter{text-align:center;padding:18px 12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.fighter .role{font-size:12px;letter-spacing:2px;color:var(--muted);margin-bottom:12px}
+.imgbox{height:132px;display:flex;align-items:center;justify-content:center}
+.imgbox img{max-width:120px;max-height:120px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.vs{font-size:20px;font-weight:800;color:rgba(255,255,255,.35)}
+.shake{animation:shake .16s linear infinite}
+@keyframes shake{0%{transform:translateX(-8px) rotate(-6deg)}50%{transform:translateX(8px) rotate(6deg)}100%{transform:translateX(-8px) rotate(-6deg)}}
+.result{text-align:center;min-height:70px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14);margin-bottom:22px}
+.result .big{font-size:26px;font-weight:800;letter-spacing:4px}
+.result .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.win{color:#34d399}.lose{color:#f87171}.draw{color:#fbbf24}
+.choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.choice{width:112px;padding:16px 8px;border:none;border-radius:18px;cursor:pointer;color:var(--txt);font-size:15px;font-weight:700;background:linear-gradient(145deg,rgba(99,102,241,.35),rgba(99,102,241,.12));border:1px solid rgba(99,102,241,.55);box-shadow:0 10px 24px rgba(0,0,0,.28);transition:.2s}
+.choice:nth-child(2){background:linear-gradient(145deg,rgba(6,182,212,.32),rgba(6,182,212,.1));border-color:rgba(6,182,212,.55)}
+.choice:nth-child(3){background:linear-gradient(145deg,rgba(168,85,247,.3),rgba(168,85,247,.1));border-color:rgba(168,85,247,.5)}
+.choice:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 30px rgba(0,0,0,.35)}
+.choice .ico{display:block;font-size:28px;margin-bottom:6px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.stat{padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.stat b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.stat span{font-size:11px;color:var(--muted)}
+.reset{display:block;margin:20px auto 0;padding:11px 30px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);transition:.2s}
+.reset:hover{background:linear-gradient(135deg,rgba(99,102,241,.4),rgba(6,182,212,.3));transform:translateY(-2px)}
+@media(max-width:600px){.arena{grid-template-columns:1fr;gap:8px}.vs{padding:2px}.board{grid-template-columns:repeat(3,1fr)}.wrap{padding:16px 14px 48px}}
+</style>
 </head>
 <body>
-    <div class="waiquan">
-        <div id="wanjia">
-           <div id="wanjiaimg">
-                <img src="img/caiquan.gif" alt="">
-           </div>
-            <div>
-                你的出招
-            </div>
-        </div>
-        <div id="diannao">
-            <div id="diannaoimg">
-                <img src="img/caiquan.gif" alt="">
-            </div>
-            <div>
-                电脑出招
-            </div>
-        </div>
+<div class="wrap">
+  <header class="topbar">
+    <span class="brand">XIAO · 经典小游戏</span>
+    <nav class="nav-actions">
+      <a class="nav-btn" href="../../index.html">← 返回首页</a>
+      <a class="nav-btn old" href="old.html">旧版</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>剪刀石头布</h1>
+    <p>出招吧，看看今天的手气如何 ✊✌️🖐️</p>
+  </div>
+
+  <section class="card">
+    <div class="arena">
+      <div class="fighter">
+        <div class="role">你的出招</div>
+        <div class="imgbox" id="playerBox"><img src="img/caiquan.gif" alt="准备中"></div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="fighter">
+        <div class="role">电脑出招</div>
+        <div class="imgbox" id="cpuBox"><img src="img/caiquan.gif" alt="准备中"></div>
+      </div>
     </div>
-        <div class="xuanze" id="anniu">
-            <p>
-                ↓ 你的选择 ↓
-            </p>
-            <input type="button" id="jiandao" value="剪刀" >
-            <input type="button" id="shitou" value="石头" >
-            <input type="button" id="bu" value="布" >
-        </div>
-        <!-- js 设置点击事件
-            版本更新失效
-        <div class="xuanze" id="anniu">
-            你的选择：
-            <input type="button" id="jiandao" value="剪刀" onclick="jiandao()">
-            <input type="button" id="shitou" value="石头" onclick="shitou()">
-            <input type="button" id="bu" value="布" onclick="bu()">
-        </div> -->
-        <div id="jieguo">
-            <p id="span"></p>
-            <input type='button' value='重新开始' id='xx'>
-        </div>
-    
-    <div style="text-align: right; padding-right: 10%;">
-        <span>版本号1.4<br>
-            <a href="gengxin.html">更新内容</a>
-        </span>
+
+    <div class="result" id="result">
+      <div class="big">等待出招</div>
+      <div class="sub">点击下方按钮开始游戏</div>
     </div>
+
+    <div class="choices">
+      <button class="choice" data-i="0"><span class="ico">✌️</span>剪刀</button>
+      <button class="choice" data-i="1"><span class="ico">✊</span>石头</button>
+      <button class="choice" data-i="2"><span class="ico">🖐️</span>布</button>
+    </div>
+
+    <div class="board">
+      <div class="stat"><b id="sWin">0</b><span>胜</span></div>
+      <div class="stat"><b id="sLose">0</b><span>负</span></div>
+      <div class="stat"><b id="sDraw">0</b><span>平</span></div>
+      <div class="stat"><b id="sStreak">0</b><span>当前连胜</span></div>
+      <div class="stat"><b id="sBest">0</b><span>最高连胜</span></div>
+    </div>
+    <button class="reset" id="reset">重新开始</button>
+  </section>
+</div>
+
+<script>
+(function(){
+  const names=['剪刀','石头','布'];
+  const imgs=['img/jiandao.jpg','img/shitou.jpg','img/bu.jpg'];
+  const emojis=['✌️','✊','🖐️'];
+  const playerBox=document.getElementById('playerBox');
+  const cpuBox=document.getElementById('cpuBox');
+  const result=document.getElementById('result');
+  const btns=[...document.querySelectorAll('.choice')];
+  let score={win:0,lose:0,draw:0},streak=0,best=0,busy=false,timer=null;
+
+  function beats(a,b){return (a-b+3)%3===1;}
+  function render(){
+    document.getElementById('sWin').textContent=score.win;
+    document.getElementById('sLose').textContent=score.lose;
+    document.getElementById('sDraw').textContent=score.draw;
+    document.getElementById('sStreak').textContent=streak;
+    document.getElementById('sBest').textContent=best;
+  }
+  function show(box,i){box.innerHTML='<img src="'+imgs[i]+'" alt="'+names[i]+'">';}
+
+  btns.forEach(btn=>btn.addEventListener('click',()=>{
+    if(busy)return;
+    busy=true;
+    const p=Number(btn.dataset.i);
+    // 出招动画
+    playerBox.innerHTML='<img src="img/caiquan.gif" alt="出招中">';
+    cpuBox.innerHTML='<img src="img/caiquan.gif" alt="出招中">';
+    playerBox.classList.add('shake');cpuBox.classList.add('shake');
+    result.innerHTML='<div class="big">猜拳中…</div><div class="sub">双方正在出招</div>';
+    timer=setInterval(()=>{
+      show(playerBox,Math.floor(Math.random()*3));
+      show(cpuBox,Math.floor(Math.random()*3));
+    },90);
+    setTimeout(()=>{
+      clearInterval(timer);
+      playerBox.classList.remove('shake');cpuBox.classList.remove('shake');
+      const cpu=Math.floor(Math.random()*3);
+      show(playerBox,p);show(cpuBox,cpu);
+      let cls,big,sub;
+      if(p===cpu){score.draw++;streak=0;cls='draw';big='平 局';sub='英雄所见略同，再来一局？';}
+      else if(beats(p,cpu)){score.win++;streak++;best=Math.max(best,streak);cls='win';big='你 赢 了';sub='太棒了！连胜 '+streak+' 局 🎉';}
+      else{score.lose++;streak=0;cls='lose';big='你 输 了';sub='别灰心，再来一局！';}
+      result.innerHTML='<div class="big '+cls+'">'+big+'</div><div class="sub">你出了 '+emojis[p]+' '+names[p]+' · 电脑出了 '+emojis[cpu]+' '+names[cpu]+'</div>';
+      render();busy=false;
+    },620);
+  }));
+
+  document.getElementById('reset').addEventListener('click',()=>{
+    if(timer)clearInterval(timer);
+    busy=false;
+    score={win:0,lose:0,draw:0};streak=0;best=0;
+    playerBox.innerHTML='<img src="img/caiquan.gif" alt="准备中">';
+    cpuBox.innerHTML='<img src="img/caiquan.gif" alt="准备中">';
+    result.innerHTML='<div class="big">等待出招</div><div class="sub">点击下方按钮开始游戏</div>';
+    render();
+  });
+  render();
+})();
+</script>
 </body>
 </html>

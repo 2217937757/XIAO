@@ -1,135 +1,188 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<title>模拟表格</title>
-		<link rel="stylesheet" type="text/css" href="css/1.css"/>
-	</head>
-	<body>
-	
-	<div id="textBox">
-		<div>
-			第1节课：
-			<textarea rows="" cols=""></textarea>
-		</div>
-		<div>
-			第2节课：
-			<textarea rows="" cols=""></textarea>
-		</div>
-		<div>
-			第3节课：
-			<textarea rows="" cols=""></textarea>
-		</div>
-		<div>
-			第4节课：
-			<textarea rows="" cols=""></textarea>
-		</div>
-		<div>
-			第5节课：
-			<textarea rows="" cols=""></textarea>
-		</div>
-	</div>
-	
-	<button id="btn">数据分析</button>
-	
-	<main id="mBox">
-		<!---动态生成 --->
-		<div class="one">
-			<h1>姓名</h1>
-			<div>✔</div>
-			<div>✔</div>
-			<div>✔</div>
-			<div>✔</div>
-		</div>
-		<!---动态生成 --->
-	</main>	
-	
-<script src="js/stu12.js"></script>
-<script>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课堂活跃度分析 · 模拟表格</title>
+  <style>
+    :root {
+      --primary: #6366f1; --accent: #06b6d4;
+      --bg-1: #0a0e1a; --bg-2: #121a30; --bg-3: #0d1426;
+      --text: #eef2ff; --muted: #9aa6c9;
+      --glass: rgba(255,255,255,.055); --glass-strong: rgba(255,255,255,.09);
+      --border: rgba(255,255,255,.12); --shadow: 0 20px 50px rgba(0,0,0,.45);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC","Microsoft YaHei","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+      color: var(--text); min-height: 100vh;
+      background:
+        radial-gradient(1200px 700px at 12% -10%, rgba(99,102,241,.28), transparent 60%),
+        radial-gradient(1000px 600px at 100% 0%, rgba(6,182,212,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(99,102,241,.16), transparent 60%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      background-attachment: fixed; padding: 24px clamp(14px,4vw,48px) 48px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    nav.topbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--border); background: var(--glass); cursor: pointer; transition: .25s ease; }
+    header.hero { text-align: center; margin-bottom: 32px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #22d3ee; padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); }
+    header.hero h1 { font-size: clamp(1.8rem,5vw,2.8rem); margin: 16px 0 12px; background: linear-gradient(90deg,#a5b4fc,#22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    header.hero p { color: var(--muted); font-size: clamp(.95rem,2.4vw,1.08rem); max-width: 660px; margin: 0 auto; }
+    .accent-line { width: 90px; height: 4px; border-radius: 4px; margin: 22px auto 0; background: linear-gradient(90deg,var(--primary),var(--accent)); box-shadow: 0 0 18px rgba(99,102,241,.7); }
 
-// 问题1 div class残留
-//	
-	
-	
-//第一步 动态生成 表格
-let mBox = document.querySelector("#mBox");
-let html = ``;
-// TO DO 
-for(let name of stux){
-	
-	let oneDiv = `
-<div id="${name}" class="one">
-	<h1>${name}</h1>
-	<div ></div>
-	<div ></div>
-	<div ></div>
-	<div ></div>
-	<div ></div>
-</div>
-	`;
-	html+=oneDiv;
-}
-mBox.innerHTML  = html;
+    .card { background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow); padding: 20px; }
+    .section-title { display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:700;margin-bottom:16px; }
+    .section-title::before { content:""; width:4px;height:16px;border-radius:4px;background:linear-gradient(var(--primary),var(--accent)); }
 
-//第二步 获取用户输入的数据 
-let dataArr = [];//存放所有课的用户数据
-let btn  =document.querySelector("#btn");
-let textareaArr = document.querySelectorAll("#textBox textarea");
+    .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 14px; margin-bottom: 16px; }
+    .input-grid label { display:block;font-size:12px;color:var(--muted);margin-bottom:6px; }
+    textarea { width:100%;min-height:74px;resize:vertical;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.25);color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:.2s; }
+    textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(99,102,241,.18); }
+    .actions { display:flex;gap:10px;flex-wrap:wrap;align-items:center; }
+    .btn-primary { border-color:rgba(99,102,241,.7);background:linear-gradient(135deg,rgba(99,102,241,.5),rgba(6,182,212,.35)); }
+    .btn-primary:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.35); }
+    .btn-ghost { border-color:var(--border);background:rgba(255,255,255,.04); }
+    .btn:hover { transform:translateY(-2px);background:var(--glass-strong); }
 
-btn.onclick = function(){ //点击按钮时执行功能
-	
-	//TO DO需要做一些页面显示清理
-	
-	dataArr = [];//TO DO 重置数组
-	
-	//获取输入框的值
-	for(let t of textareaArr){ //获取每一个输入框对象
-		let v = t.value;//获取输入框的值
-		if(v.length>1){ //如果输入框有内容
-			dataArr.push(v); //将文本框的值放入数组dataArr
-		}
-		
-	}
-	console.log(dataArr);
-	
-	matchAndShow(dataArr);
-	
-}//点击事件的结束
+    .stats { display:flex;gap:12px;flex-wrap:wrap;margin-top:18px; }
+    .stat { flex:1;min-width:130px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border); }
+    .stat .n { font-size:1.6rem;font-weight:800;background:linear-gradient(90deg,#a5b4fc,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent; }
+    .stat .l { font-size:12px;color:var(--muted);margin-top:2px; }
 
-//第三步 匹配数据并显示 根据班级名单 去寻找签到记录
-//1对n的关系 1份名单 n节课  
-//先找出一个同学的姓名 根据姓名 去n节课的听课纪录里面找
-function matchAndShow(dataArr){
-	
-	for(let name of stux){
-		let id = name; //id="姓名" 包含的div  "#孙红露 div"
-		let divArr = document.querySelectorAll(`#${name} div`);
-		for(let i =0; i<dataArr.length; i++){ //
-			let 签到记录 = dataArr[i];//一节课的 签到记录
-			
-			if( 签到记录.search(name) >=0){ //找到这个同学
-				//确定了i 
-				console.log(签到记录);
-				console.log(签到记录.search(name));
-				divArr[i].innerHTML = "✔";
-			}else{
-				divArr[i].style.backgroundColor = "pink";
-			}
-			
-		}
-	}
-}// show
+    .table-wrap { margin-top:22px;overflow:auto;max-height:560px;border-radius:14px;border:1px solid var(--border); }
+    table { width:100%;border-collapse:collapse;font-size:13px; }
+    thead th { position:sticky;top:0;background:rgba(18,26,48,.96);backdrop-filter:blur(8px);padding:13px 12px;text-align:left;font-weight:700;color:#c7d2fe;border-bottom:1px solid var(--border);white-space:nowrap;z-index:2; }
+    tbody td { padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap; }
+    tbody tr:hover { background:rgba(99,102,241,.07); }
+    .name-cell { font-weight:600;color:#eef2ff; }
+    .mark { display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:13px;font-weight:700; }
+    .yes { background:rgba(34,197,94,.16);color:#4ade80; }
+    .no { background:rgba(244,114,182,.12);color:#f472b6; }
+    .rate { font-variant-numeric:tabular-nums; }
+    .rate.high { color:#4ade80; } .rate.mid { color:#fbbf24; } .rate.low { color:#f87171; }
+    .tag { font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(99,102,241,.16);color:#a5b4fc;border:1px solid rgba(99,102,241,.3); }
+    footer { text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px; }
+    @media (max-width:560px){ nav.topbar{flex-direction:column;align-items:stretch;} .btn{justify-content:center;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="btn" href="../../XIAO/index.html"><span class="dot"></span> 返回首页</a>
+      <a class="btn btn-old" href="old.html">◈ 查看旧版</a>
+    </nav>
+    <header class="hero">
+      <span class="badge">WEEK 8 · 04.09 上课</span>
+      <h1>课堂活跃度分析系统</h1>
+      <p>粘贴每节课的签到记录，自动匹配班级名单并生成出勤数据表格 —— 让课堂数据一目了然。</p>
+      <div class="accent-line"></div>
+    </header>
 
+    <section class="card">
+      <div class="section-title">录入课堂数据</div>
+      <div class="input-grid" id="inputGrid"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="analyze">⚡ 数据分析</button>
+        <button class="btn btn-ghost" id="fillDemo">✦ 填充示例数据</button>
+        <button class="btn btn-ghost" id="clear">↺ 清空</button>
+      </div>
+      <div class="stats" id="stats" style="display:none;">
+        <div class="stat"><div class="n" id="stTotal">0</div><div class="l">课程节数</div></div>
+        <div class="stat"><div class="n" id="stStudents">0</div><div class="l">学生人数</div></div>
+        <div class="stat"><div class="n" id="stAvg">0%</div><div class="l">平均出勤率</div></div>
+        <div class="stat"><div class="n" id="stPerfect">0</div><div class="l">全勤人数</div></div>
+      </div>
+    </section>
 
+    <section class="card" style="margin-top:20px;">
+      <div class="section-title">出勤数据表 <span class="tag" id="tableTag">等待分析</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>姓名</th><th id="h1">第1节</th><th id="h2">第2节</th><th id="h3">第3节</th><th id="h4">第4节</th><th id="h5">第5节</th><th>出勤率</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
 
+    <footer>「数据驱动，课堂有据」 · 第八周 canvas21 模拟表格 · 现代化重制版</footer>
+  </div>
 
+  <script>
+    const students = ['马得料','熊利松','杨梵玉龙','李子佳','李飞云','胡康','王珂','占迎新','彭浩','罗晨汐','邓浩','乐博伟','关洪伟','宁东辰','张晨宇','徐辉','明春喜','王洋霄','李堡炽','李中源','吴洁','杨龙宇','卢合阳','李义鹏','董定坤','朱晓峰','张焕新','郑才翰','邓世雄','张锋锐','王子怡','胡锦秀','徐欣怡','蔡佳琦','周李琳','王梦婷','刘敏','邱紫玥','罗荣琴','陈昕茹','李欣悦','秦莹莹','刘文雯','祁思寒','贾智','熊子洋','胡滨','刘佳伟','赵海宏','周奇杰','李美平','刘兴康','朱典航','陈垚','李周燃','詹明亮','肖刚','何杰','张世海','李子龙','袁志凌','范黎琪','曾晨旭','李翔','孙迪','王志强','秦川','郑亮','黄坤','刘兴健','袁可辉','李港','杜文广','徐梦祎','张燕珍','阳晴','郭君霞','邹慧慧','丁金星','张钦钦','王雨薇','周雪','杨凤','钟保菊','吴家美','龚佩','毛攀','周宇','朱明慧'];
 
+    const inputGrid = document.getElementById('inputGrid');
+    for (let i = 1; i <= 5; i++) {
+      const d = document.createElement('div');
+      d.innerHTML = '<label>第 ' + i + ' 节课签到记录</label><textarea data-i="' + i + '" placeholder="粘贴姓名，用逗号、空格或换行分隔…"></textarea>';
+      inputGrid.appendChild(d);
+    }
+    const areas = Array.from(document.querySelectorAll('textarea'));
+    const tbody = document.getElementById('tbody');
 
-	
-	
-</script>
+    // 初始渲染：空表格
+    function renderTable(attendance) {
+      const n = attendance ? attendance.length : 5;
+      for (let i = 1; i <= 5; i++) document.getElementById('h' + i).style.display = i <= n ? '' : 'none';
+      tbody.innerHTML = '';
+      students.forEach(name => {
+        const tr = document.createElement('tr');
+        let html = '<td class="name-cell">' + name + '</td>';
+        let present = 0;
+        for (let i = 0; i < 5; i++) {
+          const vis = i < n ? '' : ' style="display:none"';
+          if (i < n && attendance[i].includes(name)) {
+            html += '<td' + vis + '><span class="mark yes">✔</span></td>'; present++;
+          } else if (i < n) {
+            html += '<td' + vis + '><span class="mark no">—</span></td>';
+          } else {
+            html += '<td' + vis + '></td>';
+          }
+        }
+        const rate = n ? Math.round(present / n * 100) : 0;
+        const cls = rate >= 80 ? 'high' : rate >= 50 ? 'mid' : 'low';
+        html += '<td class="rate ' + cls + '">' + rate + '%</td>';
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+      });
+    }
+    renderTable(null);
 
-
-		
-	</body>
+    document.getElementById('analyze').addEventListener('click', () => {
+      const records = areas.map(a => a.value.trim()).filter(v => v.length > 0);
+      const attendance = records.map(v => v.split(/[\s,，、;；\n]+/).filter(Boolean));
+      renderTable(attendance);
+      document.getElementById('tableTag').textContent = attendance.length + ' 节课已分析';
+      // 统计
+      let avg = 0, perfect = 0;
+      students.forEach(name => {
+        let c = 0;
+        attendance.forEach(rec => { if (rec.includes(name)) c++; });
+        avg += attendance.length ? c / attendance.length : 0;
+        if (attendance.length && c === attendance.length) perfect++;
+      });
+      avg = attendance.length ? Math.round(avg / students.length * 100) : 0;
+      document.getElementById('stTotal').textContent = attendance.length;
+      document.getElementById('stStudents').textContent = students.length;
+      document.getElementById('stAvg').textContent = avg + '%';
+      document.getElementById('stPerfect').textContent = perfect;
+      document.getElementById('stats').style.display = 'flex';
+    });
+    document.getElementById('fillDemo').addEventListener('click', () => {
+      areas.forEach((a, i) => {
+        const picked = students.filter((_, idx) => (idx + i) % 3 !== 0);
+        a.value = picked.join('，');
+      });
+    });
+    document.getElementById('clear').addEventListener('click', () => {
+      areas.forEach(a => a.value = '');
+      renderTable(null);
+      document.getElementById('stats').style.display = 'none';
+      document.getElementById('tableTag').textContent = '等待分析';
+    });
+  </script>
+</body>
 </html>

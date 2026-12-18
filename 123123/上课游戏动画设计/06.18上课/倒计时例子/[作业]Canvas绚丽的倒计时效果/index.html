@@ -1,81 +1,192 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<style>
-			#canvas{
-				border: 1px solid black;
-				margin: 50px auto; /* 上下50px 水平居中 */
-			}
-		</style>
-	</head>
-	<body>
-		<canvas id="canvas" width="1024" height="768" ></canvas>
-		
-<!-- 引入你的JS文件 -->
-<script src="js/digit.js"></script>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>绚丽倒计时 · Canvas 作业</title>
+  <style>
+    :root {
+      --primary: #6366f1; --accent: #06b6d4;
+      --bg-1: #0a0e1a; --bg-2: #121a30; --bg-3: #0d1426;
+      --text: #eef2ff; --muted: #9aa6c9;
+      --glass: rgba(255,255,255,.055); --border: rgba(255,255,255,.12);
+      --shadow: 0 20px 50px rgba(0,0,0,.45); --radius: 20px;
+    }
+    * { box-sizing:border-box;margin:0;padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:"PingFang SC","Microsoft YaHei","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+      color:var(--text); min-height:100vh;
+      background:
+        radial-gradient(1200px 700px at 12% -10%, rgba(99,102,241,.28), transparent 60%),
+        radial-gradient(1000px 600px at 100% 0%, rgba(6,182,212,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(99,102,241,.16), transparent 60%),
+        linear-gradient(135deg,var(--bg-1),var(--bg-2) 55%,var(--bg-3));
+      background-attachment:fixed; padding:24px clamp(14px,4vw,48px) 48px;
+    }
+    .wrap { max-width:1080px;margin:0 auto; }
+    nav.topbar { display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:36px; }
+    .btn { display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--text);border:1px solid var(--border);background:var(--glass);cursor:pointer;transition:.25s ease; }
+    .btn:hover { transform:translateY(-2px);border-color:rgba(99,102,241,.6); }
+    .btn .dot { width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 10px rgba(99,102,241,.8); }
+    .btn-old { border-color:rgba(6,182,212,.45);background:rgba(6,182,212,.1); }
+    header.hero { text-align:center;margin-bottom:28px; }
+    .badge { display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#22d3ee;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--border); }
+    header.hero h1 { font-size:clamp(1.8rem,5vw,2.8rem);margin:16px 0 12px;background:linear-gradient(90deg,#a5b4fc,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent; }
+    header.hero p { color:var(--muted);font-size:clamp(.95rem,2.4vw,1.08rem);max-width:640px;margin:0 auto; }
+    .accent-line { width:90px;height:4px;border-radius:4px;margin:22px auto 0;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:0 0 18px rgba(99,102,241,.7); }
 
-<script>
-let WINDOW_WIDTH = 1024	//设置画布的宽度
-let WINDOW_HEIGHT = 768 //设置画布的高度
-let RADIUS = 8  //设置数字小球的半径
+    .card { background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow); }
+    .stage { padding:16px;margin-bottom:18px;overflow:hidden; }
+    .canvas-frame { width:100%;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(99,102,241,.12),#0b1020 70%);border:1px solid var(--border); }
+    #stage { display:block;width:100%;height:auto; }
+    .controls { padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:center; }
+    .field label { display:block;font-size:12px;color:var(--muted);margin-bottom:6px; }
+    .field input { padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(0,0,0,.25);color:var(--text);font-family:inherit;font-size:14px;outline:none; }
+    .field input:focus { border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.16); }
+    .preset { padding:11px 16px;font-size:13px; }
+    .btn-primary { border-color:rgba(99,102,241,.7);background:linear-gradient(135deg,rgba(99,102,241,.5),rgba(6,182,212,.35)); }
+    .btn-primary:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.35); }
+    .status { text-align:center;font-size:13px;color:var(--muted);margin-top:4px; }
+    .status b { color:#22d3ee; }
+    footer { text-align:center;margin-top:36px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px; }
+    @media (max-width:560px){ nav.topbar{flex-direction:column;align-items:stretch;} .btn{justify-content:center;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="btn" href="../../XIAO/index.html"><span class="dot"></span> 返回首页</a>
+      <a class="btn btn-old" href="old.html">◈ 查看旧版</a>
+    </nav>
+    <header class="hero">
+      <span class="badge">CANVAS · 06.18 上课作业</span>
+      <h1>绚丽粒子倒计时</h1>
+      <p>由点阵数字组成、伴随粒子散落特效的真实倒计时 —— 每秒跳动，数字变化时碎裂成缤纷小球。</p>
+      <div class="accent-line"></div>
+    </header>
 
-//当整个页面加载完成 去执行 
-window.onload = function(){
-	let canvas = document.querySelector("#canvas")
-	//获取绘图环境 视频用的 context
-	c2d  = canvas.getContext("2d") 
-	
-	canvas.width = WINDOW_WIDTH
-	canvas.heigth  = WINDOW_HEIGHT
-	
-	render(c2d)  //调用函数 
-	
-}
+    <section class="card stage">
+      <div class="canvas-frame"><canvas id="stage" width="1000" height="420"></canvas></div>
+    </section>
 
-function render(c2d){ //自定义函数
-	let h = 12	//小时
-	let m = 34	//分钟
-	let s = 56  //秒
-	
-	//renderDigit(x , y ,num, c2d)  //调用函数
-	renderDigit(0 , 0 ,parseInt(h/10), c2d)
-}
+    <section class="card controls">
+      <div class="field">
+        <label>目标日期时间</label>
+        <input type="datetime-local" id="target" />
+      </div>
+      <button class="btn btn-primary" id="start">▶ 开始倒计时</button>
+      <button class="btn preset" data-min="1">1 分钟</button>
+      <button class="btn preset" data-min="5">5 分钟</button>
+      <button class="btn preset" data-min="30">30 分钟</button>
+      <button class="btn preset" id="pause">⏸ 暂停</button>
+    </section>
+    <div class="status" id="status">状态：<b>运行中</b> · 数字由 10×10 点阵绘制，每秒更新</div>
 
-function renderDigit(x , y ,num, c2d){ //自定义函数-绘制一个数字
-	c2d.fillStyle ="red" //设置填充颜色
-	
-	//利用双重循环 去绘制数字
-	for(let i=0; i< digit[num].length ;i++){ 
-		for(let j=0; j< digit[num][i].length ;j++){
-			if(digit[num][i][j] == 1){
-				c2d.beginPath()
-				//待补充 c2d.arc()
-				
-				let temp = RADIUS+1 
-				let _x = x + j * 2 * temp + temp
-				let _y = y + i * 2 * temp + temp
-				
-				c2d.arc(_x,_y,RADIUS,0,2*Math.PI)
-				
-				c2d.closePath()
-				
-				c2d.fill()
-			}//end if
-			
-		} //end for
-	}//end for
-	
-	
-}//end renderDigit
+    <footer>「让时间看得见」 · Canvas 绚丽的倒计时效果 · 现代化重制版</footer>
+  </div>
 
+  <script>
+    // 数字点阵（0-9 与冒号）：来自原版 digit.js
+    const digit = [
+      [[0,0,1,1,1,0,0],[0,1,1,0,1,1,0],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,0,1,1,0],[0,0,1,1,1,0,0]],
+      [[0,0,0,1,1,0,0],[0,1,1,1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[1,1,1,1,1,1,1]],
+      [[0,1,1,1,1,1,0],[1,1,0,0,0,1,1],[0,0,0,0,0,1,1],[0,0,0,0,1,1,0],[0,0,0,1,1,0,0],[0,0,1,1,0,0,0],[0,1,1,0,0,0,0],[1,1,0,0,0,0,0],[1,1,0,0,0,1,1],[1,1,1,1,1,1,1]],
+      [[1,1,1,1,1,1,1],[0,0,0,0,0,1,1],[0,0,0,0,1,1,0],[0,0,0,1,1,0,0],[0,0,1,1,1,0,0],[0,0,0,0,1,1,0],[0,0,0,0,0,1,1],[0,0,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,1,1,1,0]],
+      [[0,0,0,0,1,1,0],[0,0,0,1,1,1,0],[0,0,1,1,1,1,0],[0,1,1,0,1,1,0],[1,1,0,0,1,1,0],[1,1,1,1,1,1,1],[0,0,0,0,1,1,0],[0,0,0,0,1,1,0],[0,0,0,0,1,1,0],[0,0,0,1,1,1,1]],
+      [[1,1,1,1,1,1,1],[1,1,0,0,0,0,0],[1,1,0,0,0,0,0],[1,1,1,1,1,1,0],[0,0,0,0,0,1,1],[0,0,0,0,0,1,1],[0,0,0,0,0,1,1],[0,0,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,1,1,1,0]],
+      [[0,0,0,0,1,1,0],[0,0,1,1,0,0,0],[0,1,1,0,0,0,0],[1,1,0,0,0,0,0],[1,1,0,1,1,1,0],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,1,1,1,0]],
+      [[1,1,1,1,1,1,1],[1,1,0,0,0,1,1],[0,0,0,0,1,1,0],[0,0,0,0,1,1,0],[0,0,0,1,1,0,0],[0,0,0,1,1,0,0],[0,0,1,1,0,0,0],[0,0,1,1,0,0,0],[0,0,1,1,0,0,0],[0,0,1,1,0,0,0]],
+      [[0,1,1,1,1,1,0],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,1,1,1,0],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,1,1,1,0]],
+      [[0,1,1,1,1,1,0],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[1,1,0,0,0,1,1],[0,1,1,1,0,1,1],[0,0,0,0,0,1,1],[0,0,0,0,0,1,1],[0,0,0,0,1,1,0],[0,0,0,1,1,0,0],[0,1,1,0,0,0,0]],
+      [[0,0,0,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]
+    ];
 
-	
-</script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const RADIUS = 5, GAP = 2, MARGIN_TOP = 60, MARGIN_LEFT = 30;
+    const STEP = 2 * (RADIUS + GAP);
+    const colors = ['#a5b4fc','#22d3ee','#f472b6','#34d399','#fbbf24','#818cf8','#38bdf8','#f87171'];
+    const posX = [0,15,30,39,54,69,78,93].map(n => MARGIN_LEFT + n * (RADIUS + GAP));
 
+    let targetMs = 0, curSeconds = 0, paused = false, timer = null, balls = [], prevDigits = [];
 
+    function fmt(sec) {
+      sec = Math.max(0, sec);
+      return { h: Math.floor(sec/3600), m: Math.floor((sec%3600)/60), s: sec%60 };
+    }
+    function digitArray(sec) {
+      const t = fmt(sec);
+      return [Math.floor(t.h/10), t.h%10, 10, Math.floor(t.m/10), t.m%10, 10, Math.floor(t.s/10), t.s%10];
+    }
+    function getSeconds() { return Math.max(0, Math.round((targetMs - Date.now())/1000)); }
 
+    function addBalls(x, y, num) {
+      for (let i=0;i<digit[num].length;i++)
+        for (let j=0;j<digit[num][i].length;j++)
+          if (digit[num][i][j]===1) balls.push({
+            x:x+j*STEP+(RADIUS+GAP), y:y+i*STEP+(RADIUS+GAP),
+            vx:(Math.random()-.5)*8, vy:-4-Math.random()*4,
+            g:.35+Math.random()*.25, c:colors[(Math.random()*colors.length)|0]
+          });
+    }
+    function updateBalls() {
+      for (const b of balls){ b.x+=b.vx; b.y+=b.vy; b.vy+=b.g; if(b.y>H-RADIUS){ b.y=H-RADIUS; b.vy=-b.vy*.7; } }
+      balls = balls.filter(b => b.x+RADIUS>0 && b.x-RADIUS<W);
+    }
+    function render() {
+      ctx.clearRect(0,0,W,H);
+      const arr = digitArray(curSeconds);
+      // 渐变点阵：按列赋予渐变色
+      arr.forEach((num,i)=>{
+        ctx.fillStyle = i<2 ? '#a5b4fc' : i===2||i===5 ? '#22d3ee' : '#7dd3fc';
+        // 临时覆盖 renderDigit 的颜色
+        drawDigit(posX[i], MARGIN_TOP, num);
+      });
+      balls.forEach(b=>{ ctx.fillStyle=b.c; ctx.beginPath(); ctx.arc(b.x,b.y,RADIUS,0,Math.PI*2); ctx.fill(); });
+    }
+    function drawDigit(x,y,num){
+      for(let i=0;i<digit[num].length;i++)
+        for(let j=0;j<digit[num][i].length;j++)
+          if(digit[num][i][j]===1){ ctx.beginPath(); ctx.arc(x+j*STEP+(RADIUS+GAP),y+i*STEP+(RADIUS+GAP),RADIUS,0,Math.PI*2); ctx.fill(); }
+    }
+    function tick() {
+      if (paused) return;
+      const next = getSeconds();
+      if (next !== curSeconds) {
+        const a = digitArray(curSeconds), b = digitArray(next);
+        a.forEach((d,i)=>{ if(d!==b[i]) addBalls(posX[i], MARGIN_TOP, d); });
+        curSeconds = next;
+      }
+      updateBalls();
+      render();
+    }
+    function start(target) {
+      targetMs = target; curSeconds = getSeconds(); balls = [];
+      paused = false;
+      document.getElementById('status').innerHTML = '状态：<b>运行中</b> · 数字由 10×10 点阵绘制，每秒更新';
+      clearInterval(timer); timer = setInterval(tick, 40); render();
+    }
 
-		
-	</body>
+    // 默认 5 分钟后
+    const targetInput = document.getElementById('target');
+    function localInput(ms){ const d=new Date(ms); const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
+    targetInput.value = localInput(Date.now()+5*60000);
+    start(Date.now()+5*60000);
+
+    document.getElementById('start').addEventListener('click',()=>{
+      const v = targetInput.value; if(!v) return;
+      start(new Date(v).getTime());
+    });
+    document.querySelectorAll('.preset[data-min]').forEach(btn=>btn.addEventListener('click',()=>{
+      const ms = Date.now()+parseInt(btn.dataset.min,10)*60000;
+      targetInput.value = localInput(ms); start(ms);
+    }));
+    document.getElementById('pause').addEventListener('click',()=>{
+      paused=!paused;
+      document.getElementById('status').innerHTML = '状态：<b>'+(paused?'已暂停':'运行中')+'</b> · 数字由 10×10 点阵绘制，每秒更新';
+    });
+  </script>
+</body>
 </html>

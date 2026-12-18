@@ -1,105 +1,131 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<title></title>
-		<style type="text/css">
-			#beijin {
-				margin: 100px;
-				padding: 0;
-				width: 700px;
-				height: 1000px;
-				/*border: 1px solid #000000;*/
-			}
-			#fanhui{
-				float: left;
-				font-size: 50px;
-				line-height: 75px;
-				color: #F0F8FF;
-				margin: 0 0 0 25px;
-			}
-			#dingbu{
-				height: 80px;
-				/* border-bottom: 1px solid #000000; */
-				line-height: 80px;
-				font-size: 35px;
-				text-align: center;
-				color: aliceblue;
-				background-color: #f13c2f;
-				font-family: "宋体";
-			}
-			#dingbu a{
-				margin: 0 50px 0 0px;
-			}
-			#zzxx{
-				margin: 20px;
-				font-size: 20px;
-				color: #959595;
-			}
-			#jine{
-				font-size: 60px;
-				margin: 50px 0px 10px 30px;
-				color: #d5433e;
-			}
-			#jiaoyijine{
-				margin: 0px 0px 50px 90px;
-				font-size: 20px;
-				color: #959595;
-			}
-			hr{
-				width: 600px;
-				color: #959595;
-				margin: 20px 0 20px 0px;
-			}
-			#zhuyao{
-				margin: 0px 50px;
-				font-size: 25px;
-			}
-			#jine img{
-				width: 50px;
-			}
-		</style>
-	</head>
-	<body>
-		<div id = "beijin">
-			<div id="fanhui">
-				&lt;
-			</div>
-			<div id ="dingbu">
-				<a>明细查询</a>
-			</div>
-			<div id="zzxx">
-				<a>转账信息</a>
-			</div>
-			<div id="jine">
-				<img src="img/转出.png" >
-				<a>￥3,200.00</a>
-			</div>
-			<div id="jiaoyijine">
-				<a>交易金额</a>
-			</div>
-			<div id="zhuyao">
-				<hr>
-					<div style="float: right">2020-12-12 20:20:20</div>
-					<div>交易时间：</div>
-				<hr >
-					<div style="float: right">0000 0000 0000 0000 000</div>
-					<div>对方账户：</div>
-				<hr >
-					<div style="float: right">***</div>
-					<div>对方户名：</div>
-				<hr >
-					<div style="float: right">跨行网银转</div>
-					<div>摘要：</div>
-				<hr >
-					<div style="float: right">**月工资</div>
-					<div>备注：</div>
-				<hr >
-					<div style="float: right"></div>
-					<div>用途：</div>
-				<hr >
-			</div>
-		</div>
-		
-	</body>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>转账记录 · 明细查询</title>
+<style>
+  :root{
+    --primary:#6366f1; --cyan:#06b6d4; --bg0:#0b1020; --bg1:#111a33;
+    --card:rgba(255,255,255,.06); --card-brd:rgba(255,255,255,.12);
+    --txt:#e8ecff; --muted:#9aa6c7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--txt);min-height:100vh;
+    background:radial-gradient(1000px 620px at 10% -5%,rgba(99,102,241,.32),transparent 55%),
+               radial-gradient(900px 700px at 95% 10%,rgba(6,182,212,.2),transparent 55%),
+               linear-gradient(160deg,var(--bg0),var(--bg1) 60%,#0a0f1e);
+    background-attachment:fixed;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(11,16,32,.72);border-bottom:1px solid var(--card-brd)}
+  .topbar .wrap{display:flex;align-items:center;gap:16px;height:64px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem}
+  .brand .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff}
+  .spacer{flex:1}
+  .btn{border:1px solid var(--card-brd);background:var(--card);color:var(--txt);padding:9px 14px;border-radius:11px;cursor:pointer;font-size:.86rem;transition:.2s;backdrop-filter:blur(10px);display:inline-block}
+  .btn:hover{border-color:rgba(99,102,241,.6);transform:translateY(-1px)}
+
+  .hero{padding:40px 0 22px}
+  .hero .pill{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(99,102,241,.16);border:1px solid rgba(99,102,241,.4);color:#c7d2fe;font-size:.8rem;margin-bottom:12px}
+  .hero h1{font-size:2.1rem}
+  .hero h1 span{background:linear-gradient(90deg,#a5b4fc,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);margin-top:8px}
+
+  .tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--card-brd);background:var(--card);color:var(--muted);padding:9px 18px;border-radius:99px;cursor:pointer;transition:.2s}
+  .tabs button.active,.tabs button:hover{background:linear-gradient(135deg,var(--primary),var(--cyan));color:#fff;border-color:transparent}
+
+  .list{display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
+  .rec{background:var(--card);border:1px solid var(--card-brd);border-radius:18px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.25);transition:transform .2s,border-color .2s;cursor:pointer}
+  .rec:hover{transform:translateY(-3px);border-color:rgba(99,102,241,.45)}
+  .rec .top{display:flex;align-items:center;gap:14px}
+  .rec .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex-shrink:0}
+  .rec.out .ic{background:rgba(244,63,94,.15);color:#fb7185}
+  .rec.in .ic{background:rgba(6,182,212,.15);color:#22d3ee}
+  .rec .tt{flex:1;min-width:0}
+  .rec .tt b{display:block;font-size:.98rem}
+  .rec .tt small{color:var(--muted);font-size:.8rem;display:block;margin-top:3px}
+  .rec .amt{font-size:1.35rem;font-weight:800;white-space:nowrap}
+  .rec.out .amt{color:#fb7185}
+  .rec.in .amt{color:#22d3ee}
+  .rec .body{display:none;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+  .rec.open .body{display:block}
+  .kv{display:flex;justify-content:space-between;padding:8px 0;font-size:.88rem;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .kv span:first-child{color:var(--muted)}
+  .kv:last-child{border-bottom:none}
+  .badge{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:20px;background:rgba(99,102,241,.18);color:#a5b4fc;margin-left:6px}
+
+  .empty{text-align:center;color:var(--muted);padding:50px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:0 20px 40px}
+  @media(max-width:560px){.hero h1{font-size:1.7rem}.rec .top{gap:10px}.rec .amt{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="ic">支</span> 账单明细</div>
+    <span class="spacer"></span>
+    <a class="btn" href="old.html">📜 旧版</a>
+    <a class="btn" href="../../index.html">🏠 返回首页</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">💰 每一笔，都清晰可见</span>
+    <h1>转账 <span>记录</span></h1>
+    <p>明细查询 · 收支分明 · 一目了然</p>
+  </div>
+
+  <div class="tabs">
+    <button class="active" data-t="全部">全部记录</button>
+    <button data-t="out">转出</button>
+    <button data-t="in">转入</button>
+  </div>
+
+  <div class="list" id="list"></div>
+</div>
+
+<footer>转账记录 · 学习演示页面 &nbsp;|&nbsp; 数据仅供展示</footer>
+
+<script>
+const records=[
+  {type:'out',title:'转出 · 跨行网银转账',amount:3200,time:'2020-12-12 20:20:20',account:'0000 0000 0000 0000 000',name:'***',summary:'跨行网银转',note:'**月工资',purpose:'—',state:'转账成功'},
+  {type:'in',title:'转入 · 工资收入',amount:8600,time:'2020-12-10 09:30:15',account:'6222 **** **** 8899',name:'某某科技有限公司',summary:'代发工资',note:'11月工资',purpose:'工资',state:'已到账'},
+  {type:'out',title:'转出 · 支付宝转账',amount:158,time:'2020-12-08 18:42:03',account:'138****6666',name:'淘宝卖家',summary:'购物付款',note:'生活用品',purpose:'消费',state:'交易成功'},
+  {type:'in',title:'转入 · 红包',amount:88.8,time:'2020-12-05 12:00:00',account:'—',name:'好友 小李',summary:'红包',note:'生日快乐',purpose:'—',state:'已领取'}
+];
+let filter='全部';
+const $=id=>document.getElementById(id);
+function render(){
+  const list=$('list');
+  const arr=records.filter(r=>filter==='全部'||r.type===filter);
+  list.innerHTML=arr.length?arr.map((r,i)=>`<div class="rec ${r.type}" onclick="this.classList.toggle('open')">
+    <div class="top">
+      <div class="ic">${r.type==='out'?'↗':'↙'}</div>
+      <div class="tt"><b>${r.title}<span class="badge">${r.state}</span></b><small>${r.time}</small></div>
+      <div class="amt">${r.type==='out'?'−':'+'}￥${r.amount.toFixed(2)}</div>
+    </div>
+    <div class="body">
+      <div class="kv"><span>交易时间</span><span>${r.time}</span></div>
+      <div class="kv"><span>对方账户</span><span>${r.account}</span></div>
+      <div class="kv"><span>对方户名</span><span>${r.name}</span></div>
+      <div class="kv"><span>摘要</span><span>${r.summary}</span></div>
+      <div class="kv"><span>备注</span><span>${r.note}</span></div>
+      <div class="kv"><span>用途</span><span>${r.purpose}</span></div>
+      <div class="kv"><span>交易状态</span><span>${r.state}</span></div>
+    </div>
+  </div>`).join(''):'<div class="empty">暂无相关记录</div>';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');filter=b.dataset.t;render();
+});
+render();
+</script>
+</body>
 </html>

@@ -1,37 +1,323 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<title></title>
-		<style>
-			*{
-				margin: 0;
-				padding: 0;
-			}
-			#canvas{
-			background-color:pink;
-			}
-		</style>
-	</head>
-	<body>
-		<canvas id="canvas"></canvas>
-		<script>
-			var canvas = document.getElementById("canvas");
-			var context = canvas.getContext("2d");
-			
-			//画一个矩形
-			//填充颜色
-			context.fillStyle="green";
-			context.strokeStyle="red";
-			context.fillRect(0,0,50,50)
-			context.strokeRect(50,50,50,50)
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas 绘图实验室 · 画布游戏动画</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --accent: #06b6d4;
+      --bg-1: #0a0e1a;
+      --bg-2: #121a30;
+      --bg-3: #0d1426;
+      --text: #eef2ff;
+      --muted: #9aa6c9;
+      --glass: rgba(255, 255, 255, 0.055);
+      --glass-strong: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", -apple-system,
+        BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 700px at 12% -10%, rgba(99, 102, 241, 0.28), transparent 60%),
+        radial-gradient(1000px 600px at 100% 0%, rgba(6, 182, 212, 0.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(99, 102, 241, 0.16), transparent 60%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      background-attachment: fixed;
+      padding: 24px clamp(14px, 4vw, 48px) 48px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
 
-			context.fillRect(100,0,50,50)
-			context.strokeRect(150,50,50,50)
+    nav.topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      color: var(--text); border: 1px solid var(--border);
+      background: var(--glass); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(99,102,241,.6); background: var(--glass-strong); }
+    .btn .dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 0 10px rgba(99,102,241,.8); }
+    .btn-old { border-color: rgba(6,182,212,.45); background: rgba(6,182,212,.1); }
 
-            context.fillStyle="blue";
-			context.fillRect(200,0,50,50)
-			context.strokeRect(250,50,50,50)
-		</script>
-	</body>
+    header.hero { text-align: center; margin-bottom: 32px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      color: #22d3ee; padding: 6px 14px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--border);
+    }
+    header.hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 16px 0 12px;
+      background: linear-gradient(90deg, #a5b4fc, #22d3ee);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    header.hero p { color: var(--muted); font-size: clamp(.95rem, 2.4vw, 1.08rem); max-width: 640px; margin: 0 auto; }
+    .accent-line { width: 90px; height: 4px; border-radius: 4px; margin: 22px auto 0; background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 0 18px rgba(99,102,241,.7); }
+
+    .layout { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+    .card {
+      background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); padding: 20px;
+    }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .card h3::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(var(--primary), var(--accent)); }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+    .tool {
+      padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.03); color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-align: center; transition: .2s ease;
+    }
+    .tool:hover { border-color: rgba(99,102,241,.5); color: var(--text); }
+    .tool.active { background: linear-gradient(135deg, rgba(99,102,241,.35), rgba(6,182,212,.25)); border-color: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(99,102,241,.3); }
+    .tool .ic { display: block; font-size: 18px; margin-bottom: 3px; }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .field input[type="color"] { width: 100%; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: transparent; cursor: pointer; padding: 3px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .field .val { float: right; color: #a5b4fc; }
+    .btn-block { width: 100%; justify-content: center; }
+    .btn-clear { border-color: rgba(244,114,182,.4); background: rgba(244,114,182,.1); margin-top: 8px; }
+
+    .canvas-card { padding: 16px; }
+    .canvas-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .canvas-toolbar .status { font-size: 13px; color: var(--muted); }
+    .canvas-toolbar .status b { color: #22d3ee; }
+    .canvas-frame {
+      position: relative; width: 100%; border-radius: 14px; overflow: hidden;
+      background: #0b1020; border: 1px solid var(--border);
+      box-shadow: inset 0 0 40px rgba(0,0,0,.5);
+    }
+    #board { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; justify-content: center; }
+    .legend span { font-size: 12px; color: var(--muted); padding: 5px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); }
+
+    footer { text-align: center; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) {
+      nav.topbar { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .tool-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="btn" href="../../XIAO/index.html"><span class="dot"></span> 返回首页</a>
+      <a class="btn btn-old" href="old.html">◈ 查看旧版</a>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">CANVAS · 02.19 上课练习</span>
+      <h1>Canvas 绘图实验室</h1>
+      <p>从最初的几行 fillRect 到今天的交互画板 —— 用代码在画布上自由创作，支持矩形、圆形、直线与随手绘制。</p>
+      <div class="accent-line"></div>
+    </header>
+
+    <div class="layout">
+      <aside class="card">
+        <h3>绘图工具</h3>
+        <div class="tool-grid" id="tools">
+          <div class="tool active" data-tool="rect"><span class="ic">▭</span>矩形</div>
+          <div class="tool" data-tool="circle"><span class="ic">◯</span>圆形</div>
+          <div class="tool" data-tool="line"><span class="ic">╱</span>直线</div>
+          <div class="tool" data-tool="pen"><span class="ic">✎</span>画笔</div>
+        </div>
+
+        <div class="field">
+          <label>绘图颜色</label>
+          <input type="color" id="color" value="#6366f1" />
+        </div>
+        <div class="field">
+          <label>线条粗细 <span class="val" id="sizeVal">4 px</span></label>
+          <input type="range" id="size" min="1" max="30" value="4" />
+        </div>
+        <button class="btn btn-block btn-clear" id="clear">✕ 清空画布</button>
+        <button class="btn btn-block" id="demo" style="margin-top:8px;">✦ 播放经典矩形演示</button>
+      </aside>
+
+      <section class="card canvas-card">
+        <div class="canvas-toolbar">
+          <div class="status">当前工具：<b id="curTool">矩形</b></div>
+          <div class="status">模式：<b id="mode">拖动绘制</b></div>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="board" width="900" height="560"></canvas>
+        </div>
+        <div class="hint">提示：在画布上按住鼠标拖动即可绘制，工具会自动切换；试试不同颜色与粗细的组合。</div>
+        <div class="legend">
+          <span>▭ 填充 / 描边矩形</span><span>◯ 圆形</span><span>╱ 直线</span><span>✎ 自由笔触</span>
+        </div>
+      </section>
+    </div>
+
+    <footer>「保留初心，向新而行」 · Canvas 游戏动画设计课程作业 · 现代化重制版</footer>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('board');
+      const ctx = canvas.getContext('2d');
+      const colorInput = document.getElementById('color');
+      const sizeInput = document.getElementById('size');
+      const sizeVal = document.getElementById('sizeVal');
+      const curTool = document.getElementById('curTool');
+      const toolEls = document.querySelectorAll('#tools .tool');
+      const nameMap = { rect: '矩形', circle: '圆形', line: '直线', pen: '画笔' };
+
+      let tool = 'rect', drawing = false, startX = 0, startY = 0;
+      let stroke = colorInput.value, lineW = parseInt(sizeInput.value, 10);
+      let restoreTimer = null;
+
+      // 画布初始网格背景
+      function paintBg() {
+        ctx.fillStyle = '#0b1020';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'rgba(255,255,255,.04)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 28) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 28) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+      }
+      paintBg();
+
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        const sx = canvas.width / r.width, sy = canvas.height / r.height;
+        const t = e.touches ? e.touches[0] : e;
+        return { x: (t.clientX - r.left) * sx, y: (t.clientY - r.top) * sy };
+      }
+
+      function drawShape(x, y, w, h, preview) {
+        ctx.save();
+        ctx.lineWidth = lineW;
+        ctx.strokeStyle = stroke;
+        ctx.fillStyle = stroke;
+        ctx.globalAlpha = preview ? 0.55 : 1;
+        ctx.beginPath();
+        if (tool === 'rect') {
+          ctx.rect(x, y, w, h);
+          ctx.stroke();
+          ctx.globalAlpha = preview ? 0.12 : 0.22;
+          ctx.fill();
+        } else if (tool === 'circle') {
+          const r = Math.min(Math.abs(w), Math.abs(h)) / 2;
+          ctx.arc(x + w / 2, y + h / 2, r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = preview ? 0.12 : 0.22;
+          ctx.fill();
+        } else if (tool === 'line') {
+          ctx.moveTo(x, y); ctx.lineTo(x + w, y + h); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function onDown(e) {
+        e.preventDefault();
+        const p = pos(e);
+        drawing = true; startX = p.x; startY = p.y;
+        if (tool === 'pen') {
+          ctx.beginPath(); ctx.moveTo(p.x, p.y);
+        }
+      }
+      function onMove(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = pos(e);
+        if (tool === 'pen') {
+          ctx.strokeStyle = stroke; ctx.lineWidth = lineW;
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.lineTo(p.x, p.y); ctx.stroke();
+        } else {
+          // 从离屏缓存恢复，再绘制半透明预览，避免污染已完成作品
+          drawPreviewFromCache(p.x, p.y);
+        }
+      }
+      function onUp(e) {
+        if (!drawing) return;
+        drawing = false;
+        const p = pos(e);
+        if (tool === 'pen') { ctx.closePath(); return; }
+        drawShape(startX, startY, p.x - startX, p.y - startY, false);
+        restoreCache();
+      }
+
+      // 离屏缓存：保存已完成的作品，预览时不污染
+      const cache = document.createElement('canvas');
+      cache.width = canvas.width; cache.height = canvas.height;
+      const cctx = cache.getContext('2d');
+      function saveCache() { cctx.clearRect(0,0,cache.width,cache.height); cctx.drawImage(canvas, 0, 0); }
+      function restoreCache() { ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(cache, 0, 0); }
+      function drawPreviewFromCache(x, y) {
+        restoreCache();
+        drawShape(startX, startY, x - startX, y - startY, true);
+      }
+
+      canvas.addEventListener('mousedown', onDown);
+      canvas.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      canvas.addEventListener('touchstart', onDown, { passive: false });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+
+      toolEls.forEach(el => el.addEventListener('click', () => {
+        toolEls.forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+        tool = el.dataset.tool;
+        curTool.textContent = nameMap[tool];
+        saveCache();
+      }));
+      colorInput.addEventListener('input', e => { stroke = e.target.value; });
+      sizeInput.addEventListener('input', e => { lineW = parseInt(e.target.value, 10); sizeVal.textContent = lineW + ' px'; });
+      document.getElementById('clear').addEventListener('click', () => {
+        paintBg(); saveCache();
+      });
+
+      // 经典矩形演示：复刻旧版 fillRect / strokeRect 的精髓
+      document.getElementById('demo').addEventListener('click', () => {
+        clearTimeout(restoreTimer);
+        const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        paintBg();
+        const boxes = [
+          { x: 60,  y: 60,  c: '#22c55e' }, { x: 170, y: 110, c: '#ef4444', stroke: true },
+          { x: 280, y: 60,  c: '#22c55e' }, { x: 390, y: 110, c: '#ef4444', stroke: true },
+          { x: 500, y: 60,  c: '#3b82f6' }, { x: 610, y: 110, c: '#ef4444', stroke: true }
+        ];
+        boxes.forEach((b, i) => {
+          setTimeout(() => {
+            ctx.save(); ctx.lineWidth = 4;
+            if (b.stroke) { ctx.strokeStyle = b.c; ctx.strokeRect(b.x, b.y, 90, 90); }
+            else { ctx.fillStyle = b.c; ctx.globalAlpha = .85; ctx.fillRect(b.x, b.y, 90, 90); }
+            ctx.restore();
+          }, i * 160);
+        });
+        restoreTimer = setTimeout(() => { ctx.putImageData(snapshot, 0, 0); saveCache(); }, boxes.length * 160 + 1400);
+      });
+
+      saveCache();
+    })();
+  </script>
+</body>
 </html>

@@ -1,65 +1,127 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<title></title>
-		<style>
-			#canvas{
-				border: 1px solid black;
-			}
-			button{
-				font-size: 50px;
-				padding: 0 50px;
-			}
-		</style>
-	</head>
-	<body>
-		
-		<canvas id="canvas" width="600" height="300"></canvas>
-		
-		<br>
-		<button id="btn">选人</button>
-		
-		<script src="js/stu2.js"></script>
-		
-		<script>
-		//获取Canvas对象
-		let c2d = document.querySelector("#canvas").getContext("2d");
-		//获取按钮对象
-		let btn = document.querySelector("#btn");
-		
-		c2d.font = "bold 20px 微软雅黑"; //设置字体 粗细 大小 样式
-		//获取按钮对象
-		
-		//按钮对象 监听鼠标点击事件 
-		btn.onclick =function(){ //当鼠标点击按钮时
-			
-			//清除画布
-			c2d.clearRect(0,0,600,300);
-			
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>随机选人 · modern</title>
+<style>
+:root{--p:#6366f1;--c:#06b6d4;--txt:#e8edff;--muted:#9aa6c7;--brd:rgba(255,255,255,.13)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{font-family:"Inter","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;color:var(--txt);
+background:radial-gradient(900px 600px at 8% -8%,rgba(99,102,241,.38),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(6,182,212,.3),transparent 60%),linear-gradient(165deg,#0b1020,#111a36 50%,#0a1020);
+background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:840px;margin:0 auto;padding:24px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.brand{font-size:14px;font-weight:700;letter-spacing:2px;color:var(--muted)}
+.nav-actions{display:flex;gap:10px;flex-wrap:wrap}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);transition:.22s}
+.nav-btn:hover{background:rgba(99,102,241,.3);border-color:rgba(99,102,241,.65);transform:translateY(-2px)}
+.nav-btn.old{background:linear-gradient(135deg,rgba(99,102,241,.3),rgba(6,182,212,.25));border-color:rgba(6,182,212,.45)}
+.hero{text-align:center;margin:6px 0 26px}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0 0 8px;font-weight:800;letter-spacing:2px;background:linear-gradient(135deg,#fff 5%,#a5b4fc 50%,#67e8f9 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid var(--brd);border-radius:24px;padding:28px;box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.stage{text-align:center;padding:38px 16px;border-radius:18px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 10px,transparent 10px,transparent 20px);border:1px dashed rgba(255,255,255,.14);margin-bottom:24px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage .label{font-size:13px;letter-spacing:3px;color:var(--muted);margin-bottom:18px}
+.names{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;min-height:64px}
+.name{min-width:120px;padding:14px 18px;border-radius:16px;font-size:22px;font-weight:800;background:linear-gradient(145deg,rgba(99,102,241,.4),rgba(6,182,212,.2));border:1px solid rgba(99,102,241,.55);box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .15s}
+.name.rolling{animation:roll .12s linear infinite}
+.name.done{background:linear-gradient(135deg,#6366f1,#06b6d4);border-color:rgba(255,255,255,.6);animation:pop .35s cubic-bezier(.2,1.5,.5,1)}
+@keyframes roll{0%{transform:translateY(-4px) scale(.96);opacity:.7}50%{transform:translateY(4px) scale(1.02);opacity:1}100%{transform:translateY(-4px) scale(.96);opacity:.7}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.ctrl{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{padding:13px 32px;border:none;border-radius:999px;cursor:pointer;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6366f1,#06b6d4);box-shadow:0 12px 26px rgba(99,102,241,.35);transition:.22s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+select{background:rgba(255,255,255,.08);border:1px solid var(--brd);border-radius:10px;color:var(--txt);padding:11px 12px;font-size:14px;outline:none}
+option{background:#151d38;color:#e8edff}
+.tip{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:600px){.name{min-width:100px;font-size:18px}.wrap{padding:16px 14px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <span class="brand">XIAO · 经典小游戏</span>
+    <nav class="nav-actions">
+      <a class="nav-btn" href="../../index.html">← 返回首页</a>
+      <a class="nav-btn old" href="old.html">旧版</a>
+    </nav>
+  </header>
 
-			c2d.fillText('选出的同学为:',30,130);
-			let t2 = getStuName(stu2,4);
-			c2d.fillText(t2,50,160); //绘制2班同学姓名
-			
-		}
-		
-		//函数功能
-		function getStuName(stu,n){
-			let t = '';
-			
-			for(let i=0;i<n;i++ ){
-				
-				let num = parseInt(Math.random()*stu.length) ;
-				let name = stu[num].name; //获取学生姓名
-				t+=' '+name;
-			}
-			
-			return t;
-		}
-		
-		
-		</script>
-		
-	</body>
+  <div class="hero">
+    <h1>随机选人</h1>
+    <p>命运之轮开始转动，看看今天幸运儿是谁 🎲</p>
+  </div>
+
+  <section class="card">
+    <div class="stage">
+      <div class="label">选 出 的 同 学</div>
+      <div class="names" id="names">
+        <div class="name">准备中…</div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <select id="howMany">
+        <option value="1">选 1 人</option>
+        <option value="2">选 2 人</option>
+        <option value="3">选 3 人</option>
+        <option value="4" selected>选 4 人</option>
+        <option value="5">选 5 人</option>
+        <option value="6">选 6 人</option>
+      </select>
+      <button class="btn" id="draw">🎯 开始选人</button>
+    </div>
+    <div class="tip">共 45 位同学参与抽取 · 结果完全随机</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const stu2=[
+    {num:'201905030601',name:'贾智'},{num:'201905030602',name:'熊子洋'},{num:'201905030603',name:'胡滨'},
+    {num:'201905030604',name:'刘佳伟'},{num:'201905030605',name:'赵海宏'},{num:'201905030606',name:'周奇杰'},
+    {num:'201905030607',name:'李美平'},{num:'201905030608',name:'刘兴康'},{num:'201905030609',name:'朱典航'},
+    {num:'201905030610',name:'陈垚'},{num:'201905030611',name:'李周燃'},{num:'201905030612',name:'詹明亮'},
+    {num:'201905030613',name:'肖刚'},{num:'201905030614',name:'何杰'},{num:'201905030615',name:'张世海'},
+    {num:'201905030616',name:'李子龙'},{num:'201905030617',name:'袁志凌'},{num:'201905030618',name:'范黎琪'},
+    {num:'201905030619',name:'曾晨旭'},{num:'201905030620',name:'李翔'},{num:'201905030621',name:'孙迪'},
+    {num:'201905030622',name:'王志强'},{num:'201905030623',name:'秦川'},{num:'201905030624',name:'郑亮'},
+    {num:'201905030625',name:'黄坤'},{num:'201905030626',name:'刘兴健'},{num:'201905030627',name:'袁可辉'},
+    {num:'201905030628',name:'李港'},{num:'201905030629',name:'杜文广'},{num:'201905030630',name:'徐梦祎'},
+    {num:'201905030631',name:'张燕珍'},{num:'201905030632',name:'阳晴'},{num:'201905030633',name:'郭君霞'},
+    {num:'201905030634',name:'邹慧慧'},{num:'201905030635',name:'丁金星'},{num:'201905030636',name:'张钦钦'},
+    {num:'201905030637',name:'王雨薇'},{num:'201905030638',name:'周雪'},{num:'201905030639',name:'杨凤'},
+    {num:'201905030640',name:'钟保菊'},{num:'201905030641',name:'吴家美'},{num:'201905030642',name:'龚佩'},
+    {num:'201905030643',name:'毛攀'},{num:'201905030644',name:'周宇'},{num:'201905030645',name:'朱明慧'}
+  ];
+  const namesBox=document.getElementById('names'),draw=document.getElementById('draw'),howMany=document.getElementById('howMany');
+  let rolling=false;
+  function pick(n){
+    const pool=[...stu2],out=[];
+    for(let k=0;k<n&&pool.length;k++)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+    return out;
+  }
+  draw.addEventListener('click',()=>{
+    if(rolling)return;rolling=true;draw.disabled=true;
+    const n=Number(howMany.value);
+    namesBox.innerHTML='';
+    const cells=[];
+    for(let k=0;k<n;k++){const d=document.createElement('div');d.className='name rolling';d.textContent='…';namesBox.appendChild(d);cells.push(d);}
+    let ticks=0;
+    const iv=setInterval(()=>{
+      cells.forEach(c=>c.textContent=stu2[Math.floor(Math.random()*stu2.length)].name);
+      ticks++;
+      if(ticks>=18){
+        clearInterval(iv);
+        const result=pick(n);
+        cells.forEach((c,k)=>{c.classList.remove('rolling');c.classList.add('done');c.textContent=result[k].name;});
+        rolling=false;draw.disabled=false;
+      }
+    },70);
+  });
+})();
+</script>
+</body>
 </html>

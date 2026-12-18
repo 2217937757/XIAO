@@ -1,10 +1,147 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<title></title>
-	</head>
-	<body>
-		
-	</body>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测试实验室 · 02.19 上课</title>
+  <style>
+    :root {
+      --primary: #6366f1; --accent: #06b6d4;
+      --bg-1: #0a0e1a; --bg-2: #121a30; --bg-3: #0d1426;
+      --text: #eef2ff; --muted: #9aa6c9;
+      --glass: rgba(255,255,255,.055); --glass-strong: rgba(255,255,255,.09);
+      --border: rgba(255,255,255,.12); --shadow: 0 20px 50px rgba(0,0,0,.45);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC","Microsoft YaHei","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+      color: var(--text); min-height: 100vh;
+      background:
+        radial-gradient(1200px 700px at 12% -10%, rgba(99,102,241,.28), transparent 60%),
+        radial-gradient(1000px 600px at 100% 0%, rgba(6,182,212,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(99,102,241,.16), transparent 60%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      background-attachment: fixed; padding: 24px clamp(14px,4vw,48px) 48px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    nav.topbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none;
+      color: var(--text); border: 1px solid var(--border); background: var(--glass);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(99,102,241,.6); background: var(--glass-strong); }
+    .btn .dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(90deg,var(--primary),var(--accent)); box-shadow: 0 0 10px rgba(99,102,241,.8); }
+    .btn-old { border-color: rgba(6,182,212,.45); background: rgba(6,182,212,.1); }
+    header.hero { text-align: center; margin-bottom: 36px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #22d3ee; padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); }
+    header.hero h1 { font-size: clamp(1.8rem,5vw,2.8rem); margin: 16px 0 12px; background: linear-gradient(90deg,#a5b4fc,#22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    header.hero p { color: var(--muted); font-size: clamp(.95rem,2.4vw,1.08rem); max-width: 640px; margin: 0 auto; }
+    .accent-line { width: 90px; height: 4px; border-radius: 4px; margin: 22px auto 0; background: linear-gradient(90deg,var(--primary),var(--accent)); box-shadow: 0 0 18px rgba(99,102,241,.7); }
+
+    .card { background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow); padding: 26px; margin-bottom: 20px; }
+    .card h2 { font-size: 1.15rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .card h2::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: linear-gradient(var(--primary),var(--accent)); }
+    .q-title { font-size: 1.05rem; margin-bottom: 16px; font-weight: 600; }
+    .options { display: grid; gap: 12px; }
+    .opt {
+      display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,.03);
+      cursor: pointer; transition: .2s ease; font-size: .95rem;
+    }
+    .btn-opt { text-align: left; width: 100%; }
+    .opt:hover { border-color: rgba(99,102,241,.5); background: rgba(99,102,241,.08); }
+    .opt.selected { border-color: var(--primary); background: rgba(99,102,241,.16); }
+    .opt.correct { border-color: #22c55e; background: rgba(34,197,94,.14); }
+    .opt.wrong { border-color: #ef4444; background: rgba(239,68,68,.14); }
+    .key { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 8px; border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; color: #a5b4fc; background: rgba(99,102,241,.12); font-weight: 700; }
+    .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(90deg,var(--primary),var(--accent)); color: #fff; border-color: transparent; }
+    .result { margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--glass); border: 1px solid var(--border); font-size: 14px; line-height: 1.7; }
+    .score { font-size: 1.6rem; font-weight: 800; background: linear-gradient(90deg,#a5b4fc,#22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .progress-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 14px; }
+    .progress-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg,var(--primary),var(--accent)); transition: width .5s ease; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 12px; margin-bottom: 24px; }
+    .meta { padding: 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--border); text-align: center; }
+    .meta b { display: block; font-size: 1.5rem; background: linear-gradient(90deg,#a5b4fc,#22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .meta span { font-size: 12px; color: var(--muted); }
+    footer { text-align: center; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    @media (max-width:560px){ nav.topbar{flex-direction:column;align-items:stretch;} .btn{justify-content:center;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="btn" href="../../XIAO/index.html"><span class="dot"></span> 返回首页</a>
+      <a class="btn btn-old" href="old.html">◈ 查看旧版</a>
+    </nav>
+    <header class="hero">
+      <span class="badge">TEST · 02.19 上课</span>
+      <h1>交互测试实验室</h1>
+      <p>从一张空白的测试页出发 —— 这里准备了即点即玩的前端小测验，检验你对 Canvas 与 Web 基础的理解。</p>
+      <div class="accent-line"></div>
+    </header>
+
+    <div class="card" style="padding:24px;">
+      <h3 style="font-size:1.05rem;margin-bottom:6px;">Canvas 知识小测 · 共 3 题</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">选择正确答案，提交后即时查看得分与解析。</p>
+      <form id="quiz">
+        <div class="q" style="margin-bottom:18px;">
+          <p style="font-weight:600;margin-bottom:10px;">1. 获取 2D 绘图上下文的方法是？</p>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q1" value="getContext2d" /> canvas.getContext2d()</label>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q1" value="getContext" /> canvas.getContext('2d')</label>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q1" value="get2d" /> canvas.get2d()</label>
+        </div>
+        <div class="q" style="margin-bottom:18px;">
+          <p style="font-weight:600;margin-bottom:10px;">2. 绘制填充矩形应使用？</p>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q2" value="strokeRect" /> strokeRect()</label>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q2" value="fillRect" /> fillRect()</label>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q2" value="drawRect" /> drawRect()</label>
+        </div>
+        <div class="q" style="margin-bottom:22px;">
+          <p style="font-weight:600;margin-bottom:10px;">3. 清空整块画布常用？</p>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q3" value="clearRect" /> clearRect(0,0,w,h)</label>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q3" value="reset" /> canvas.reset()</label>
+          <label style="display:block;padding:8px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="radio" name="q3" value="erase" /> eraseAll()</label>
+        </div>
+        <button type="submit" class="btn" style="border-color:var(--primary);background:rgba(99,102,241,.2);">✓ 提交答案</button>
+        <button type="button" class="btn" id="reset" style="margin-left:8px;">↺ 重置</button>
+      </form>
+      <div id="result" class="result" style="display:none;margin-top:22px;padding:18px;border-radius:14px;background:var(--glass);border:1px solid var(--border);"></div>
+    </div>
+
+    <footer style="text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;">「从空白开始，一切皆有可能」 · 02.19 上课测试页 · 现代化重制版</footer>
+  </div>
+
+  <script>
+    const answers = { q1: 'getContext', q2: 'fillRect', q3: 'clearRect' };
+    const tips = {
+      q1: '正确：通过 canvas.getContext("2d") 获取绘图上下文。',
+      q2: '正确：fillRect 用于填充矩形，strokeRect 绘制描边。',
+      q3: '正确：clearRect(0,0,canvas.width,canvas.height) 可清空画布。'
+    };
+    const form = document.getElementById('quiz');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let score = 0, html = '';
+      Object.keys(answers).forEach((q, i) => {
+        const sel = form.querySelector('input[name="' + q + '"]:checked');
+        const ok = sel && sel.value === answers[q];
+        if (ok) score++;
+        html += '<p style="margin:6px 0;color:' + (ok ? '#4ade80' : '#f87171') + ';">' +
+          (ok ? '✓' : '✗') + ' 第 ' + (i + 1) + ' 题：' + tips[q] + '</p>';
+      });
+      result.style.display = 'block';
+      result.innerHTML = '<h3 style="margin-bottom:10px;font-size:1.1rem;">得分：<span style="color:#22d3ee;font-size:1.4rem;">' + score + ' / 3</span></h3>' + html;
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      form.reset(); result.style.display = 'none'; result.innerHTML = '';
+    });
+  </script>
+</body>
 </html>
